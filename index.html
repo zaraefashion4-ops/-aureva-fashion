@@ -1,17 +1,35 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
 <title>AUREVA FASHION | Official Website</title>
-<meta name="description" content="AUREVA FASHION — Premium men's clothing and fashion accessories. Ilorin, Nigeria.">
+<meta name="description" content="AUREVA FASHION — Premium modern menswear, timeless style and refined details. Coming soon to Ilorin, Nigeria.">
+
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background: #101010;
   color: #f5f0e6;
   font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+:root {
+  --gold: #d6b875;
+  --cream: #f5f0e6;
+  --muted: #bcb8ae;
 }
 
 header {
@@ -20,100 +38,195 @@ header {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid #333;
+  position: sticky;
+  top: 0;
+  background: #101010;
+  z-index: 10;
 }
 
 .logo {
+  color: var(--gold);
   font-size: 25px;
   letter-spacing: 5px;
   font-weight: bold;
-  color: #d6b875;
 }
 
 nav a {
-  color: #f5f0e6;
+  color: var(--cream);
   text-decoration: none;
   margin-left: 22px;
   font-size: 13px;
+  letter-spacing: 1px;
+}
+
+nav a:hover {
+  color: var(--gold);
 }
 
 .hero {
-  min-height: 75vh;
+  min-height: 85vh;
+  padding: 110px 7%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 50px 20px;
 }
 
-.tag {
-  color: #d6b875;
-  letter-spacing: 5px;
-  font-size: 12px;
+.tagline {
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 11vw, 90px);
+  letter-spacing: 12px;
   margin-bottom: 25px;
-}
-
-h1 {
-  font-size: clamp(42px, 9vw, 85px);
-  letter-spacing: 7px;
-  margin-bottom: 20px;
 }
 
 .hero p {
-  color: #c3bdb2;
-  font-size: 17px;
-  line-height: 1.8;
-  max-width: 550px;
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 19px;
+  margin-bottom: 45px;
 }
 
-.coming {
-  margin-top: 35px;
-  padding: 15px 35px;
-  border: 1px solid #d6b875;
-  color: #d6b875;
-  letter-spacing: 3px;
-  font-size: 12px;
+.cta {
+  display: inline-block;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  padding: 15px 48px;
+  letter-spacing: 5px;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.cta:hover {
+  background: var(--gold);
+  color: #101010;
 }
 
 section {
-  padding: 75px 8%;
+  padding: 90px 8%;
   text-align: center;
-  border-top: 1px solid #333;
+  border-top: 1px solid #292929;
 }
 
-h2 {
-  color: #d6b875;
-  letter-spacing: 4px;
-  margin-bottom: 25px;
+.section-title {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 27px;
+  margin-bottom: 30px;
 }
 
-section p {
-  color: #c3bdb2;
-  line-height: 1.9;
+.section-text {
+  max-width: 750px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.vision {
+  background: #171717;
+}
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 45px;
+}
+
+.vision-card {
+  border: 1px solid #444;
+  padding: 30px 20px;
+}
+
+.vision-card h3 {
+  color: var(--gold);
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.vision-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.coming {
+  background: #111;
+}
+
+.coming h2 {
+  font-size: 30px;
+  letter-spacing: 5px;
+  margin-bottom: 20px;
+}
+
+.coming p {
+  color: var(--muted);
   max-width: 650px;
   margin: auto;
 }
 
-footer {
-  padding: 35px 15px;
-  text-align: center;
-  border-top: 1px solid #333;
-  color: #aaa;
-  font-size: 13px;
-  line-height: 2;
-}
-
-footer a {
-  color: #d6b875;
+.contact a {
+  color: var(--gold);
   text-decoration: none;
 }
 
-@media(max-width:600px) {
-  nav a { margin-left: 10px; font-size: 11px; }
-  .logo { font-size: 19px; }
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  border-top: 1px solid #333;
+  color: #888;
+  font-size: 13px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media(max-width: 650px) {
+  header {
+    padding: 20px 5%;
+  }
+
+  .logo {
+    font-size: 20px;
+    letter-spacing: 3px;
+  }
+
+  nav a {
+    margin-left: 10px;
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 75vh;
+    padding: 80px 6%;
+  }
+
+  .hero h1 {
+    letter-spacing: 5px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .vision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 70px 7%;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -125,46 +238,110 @@ footer a {
 </header>
 
 <main>
-  <div class="hero">
-    <div class="tag">THE ART OF MODERN MENSWEAR</div>
-    <h1>AUREVA</h1>
-    <p>
-      Redefining modern men's fashion through timeless
-      style, refined details and distinctive design.
-    </p>
-    <div class="coming">COMING SOON</div>
+
+<div class="hero">
+  <div class="tagline">THE ART OF MODERN MENSWEAR</div>
+
+  <h1>AUREVA</h1>
+
+  <p>
+    Redefining modern men's fashion through
+    timeless style, refined details and distinctive design.
+  </p>
+
+  <a href="#coming" class="cta">COMING SOON</a>
+</div>
+
+<section id="about">
+  <h2 class="section-title">OUR STORY</h2>
+
+  <p class="section-text">
+    AUREVA FASHION is a contemporary men's fashion label
+    built around individuality, confidence and timeless elegance.
+    We believe that true style is more than what you wear.
+    It is a statement of who you are.
+  </p>
+</section>
+
+<section class="vision">
+  <h2 class="section-title">OUR VISION</h2>
+
+  <p class="section-text">
+    To build a distinctive fashion house that combines
+    exceptional design, quality craftsmanship and modern
+    sophistication.
+  </p>
+
+  <div class="vision-grid">
+
+    <div class="vision-card">
+      <h3>QUALITY</h3>
+      <p>
+        Carefully considered materials and attention
+        to every detail.
+      </p>
+    </div>
+
+    <div class="vision-card">
+      <h3>IDENTITY</h3>
+      <p>
+        Original designs that express confidence
+        and individuality.
+      </p>
+    </div>
+
+    <div class="vision-card">
+      <h3>ELEGANCE</h3>
+      <p>
+        Modern menswear inspired by timeless
+        sophistication.
+      </p>
+    </div>
+
   </div>
+</section>
 
-  <section id="about">
-    <h2>OUR VISION</h2>
-    <p>
-      AUREVA FASHION is a men's fashion label dedicated
-      to premium clothing and carefully selected fashion
-      accessories. We believe in confidence, individuality
-      and timeless elegance.
-    </p>
-  </section>
+<section class="coming" id="coming">
+  <h2>PHYSICAL BOUTIQUE & ONLINE STORE</h2>
 
-  <section id="contact">
-    <h2>STAY CONNECTED</h2>
-    <p>
-      Something exceptional is on its way.
-      Our online store and physical boutique in Ilorin,
-      Kwara State, Nigeria, are coming soon.
-    </p>
-    <p style="margin-top:20px">
-      <a href="mailto:aurevafashion@gmail.com"
-      style="color:#d6b875">
+  <p>
+    Something exceptional is on the way.
+    AUREVA FASHION is preparing to introduce
+    its world of modern men's fashion.
+  </p>
+
+  <br>
+
+  <p style="color:#d6b875; letter-spacing:3px;">
+    COMING SOON
+  </p>
+
+  <p style="margin-top:20px;">
+    Ilorin, Kwara State, Nigeria
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">CONNECT WITH AUREVA</h2>
+
+  <p class="section-text">
+    For enquiries and brand collaborations, contact us:
+  </p>
+
+  <p style="margin-top:20px;">
+    <a href="mailto:aurevafashion@gmail.com">
       aurevafashion@gmail.com
-      </a>
-    </p>
-  </section>
+    </a>
+  </p>
+</section>
+
 </main>
 
 <footer>
-  AUREVA FASHION<br>
-  Ilorin, Kwara State, Nigeria<br>
-  © 2026 AUREVA FASHION. All Rights Reserved.
+  © 2026 <span>AUREVA FASHION</span>.
+  All Rights Reserved.
+  <br>
+  THE ART OF MODERN MENSWEAR.
 </footer>
 
 </body>
