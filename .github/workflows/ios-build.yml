@@ -1,0 +1,61 @@
+name: Build AUREVA iOS app
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - aureva-premium-redesign-v2
+  push:
+    branches:
+      - aureva-premium-redesign-v2
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Xcode
+        run: xcodebuild -version
+
+      - name: Install app dependencies
+        run: npm install
+
+      - name: Prepare web fallback
+        run: npm run prepare
+
+      - name: Create iOS project if missing
+        run: |
+          if [ ! -d ios ]; then
+            npx cap add ios
+          fi
+
+      - name: Sync Capacitor
+        run: npx cap sync ios
+
+      - name: Build unsigned iOS simulator app
+        run: |
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+      - name: Package simulator build
+        run: |
+          cd ios/App/build/Build/Products
+          ditto -c -k --sequesterRsrc --keepParent Debug-iphonesimulator/App.app aureva-fashion-ios-simulator.zip
+
+      - name: Upload simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: aureva-fashion-ios-simulator
+          path: ios/App/build/Build/Products/aureva-fashion-ios-simulator.zip
+          if-no-files-found: error
+          retention-days: 14
