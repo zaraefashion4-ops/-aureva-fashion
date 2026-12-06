@@ -1,0 +1,12 @@
+{
+  "appId": "com.aureva.fashion",
+  "appName": "AUREVA FASHION",
+  "webDir": "www",
+  "server": {
+    "url": "https://aureva-preview.aurevafashion.workers.dev",
+    "cleartext": false,
+    "allowNavigation": [
+      "aureva-preview.aurevafashion.workers.dev"
+    ]
+  }
+}
