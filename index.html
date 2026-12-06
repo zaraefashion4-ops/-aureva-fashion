@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11110f">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11110f"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/aureva-192.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AUREVA"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/icons/aureva-192.svg">
 <title>AUREVA FASHION — Modern Menswear</title>
 <meta name="description" content="AUREVA FASHION — original men's clothing and accessories. Online store and physical boutique coming soon in Ilorin, Nigeria.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -26,4 +26,6 @@
 <footer><div><strong style="letter-spacing:.25em">AUREVA FASHION</strong><span class="muted">Modern menswear · Ilorin, Kwara State, Nigeria</span></div><div><a href="mailto:zaraefashion4@gmail.com">zaraefashion4@gmail.com</a><span class="muted"><a href="https://wa.me/2347081243959" target="_blank" rel="noopener">+234 708 124 3959 · WhatsApp</a></span></div><div><a href="https://www.tiktok.com/@aurevafashion" target="_blank" rel="noopener">@aurevafashion · TikTok</a><span class="muted">Online store & physical boutique coming soon<br>© 2026 AUREVA FASHION</span></div></footer>
 <a class="float-wa" href="https://wa.me/2347081243959" target="_blank" rel="noopener" aria-label="Chat with AUREVA on WhatsApp">WhatsApp ↗</a>
 <script>const menu=document.getElementById('menubtn'),nav=document.getElementById('navlinks');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));</script>
+
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js").catch(() => {})); }</script>
 </body></html>
