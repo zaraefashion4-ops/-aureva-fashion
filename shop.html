@@ -54,9 +54,10 @@ document.querySelectorAll('.tile').forEach(tile => {
 const buttons=[...document.querySelectorAll('.filter')],tiles=[...document.querySelectorAll('.tile')];
 buttons.forEach(btn=>btn.addEventListener('click',()=>{buttons.forEach(b=>b.classList.toggle('active',b===btn));const f=btn.dataset.filter;tiles.forEach(tile=>tile.hidden=f!=='all'&&tile.dataset.category!==f)}));
 const panel=document.getElementById('bagPanel'),backdrop=document.getElementById('bagBackdrop'),count=document.getElementById('bagCount'),items=document.getElementById('bagItems');
-let saved=[];try{saved=JSON.parse(localStorage.getItem('aureva-edit')||'[]')}catch(e){saved=[]}
+let saved=[];try{saved=JSON.parse(window.localStorage.getItem('aureva-edit')||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
+function saveLocal(){try{window.localStorage.setItem('aureva-edit',JSON.stringify(saved));return true}catch(e){return false}}
 function render(){count.textContent=saved.length;if(!saved.length){items.innerHTML='<p class="bag-empty">Your edit is empty. Save the pieces you would like to see in the first AUREVA collection.</p>';return}items.innerHTML=saved.map((name,i)=>'<div class="bag-item"><div><strong>'+name+'</strong><small>Collection preview · Coming soon</small></div><button class="bag-remove" data-remove="'+i+'">Remove</button></div>').join('');items.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{saved.splice(Number(b.dataset.remove),1);persist()}))}
-function persist(){localStorage.setItem('aureva-edit',JSON.stringify(saved));render()}
+function persist(){saveLocal();render()}
 function openBag(){panel.classList.add('open');backdrop.classList.add('open');panel.setAttribute('aria-hidden','false')}
 function closeBag(){panel.classList.remove('open');backdrop.classList.remove('open');panel.setAttribute('aria-hidden','true')}
 document.getElementById('bagOpen').addEventListener('click',openBag);document.getElementById('bagClose').addEventListener('click',closeBag);backdrop.addEventListener('click',closeBag);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBag()});
