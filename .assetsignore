@@ -1,0 +1,5 @@
+# Keep development and repository files out of the public website upload
+node_modules/
+.git/
+.github/
+.wrangler/
