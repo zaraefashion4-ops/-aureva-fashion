@@ -57,7 +57,7 @@ footer{text-align:center;padding:35px 15px;border-top:1px solid #333;color:#888;
 <header><a class="logo" href="index.html" style="text-decoration:none">AUREVA</a><nav><a href="index.html">HOME</a><a href="#collections">COLLECTIONS</a><a href="index.html#contact">CONTACT</a></nav></header>
 <main>
 <div class="intro"><div class="tagline">THE ART OF MODERN MENSWEAR</div><h1>THE AUREVA COLLECTION</h1><p>Modern men's clothing and fashion accessories, shaped by confidence, refined details and timeless design.</p></div>
-<div class="status"><strong>COMING SOON</strong><br>Our online store and physical boutique are being prepared. Physical boutique planned for Ilorin, Kwara State, Nigeria.</div>
+<div class="status"><strong>ORDERS ARE NOW OPEN</strong><br>Send your order request directly to AUREVA on WhatsApp. We will confirm availability, production details and delivery before payment.</div>
 <section id="signature">
 <h2 class="section-title">THE SIGNATURE PIECE</h2>
 <p class="section-sub">A first look at the AUREVA men's essentials.</p>
@@ -78,8 +78,11 @@ footer{text-align:center;padding:35px 15px;border-top:1px solid #333;color:#888;
 <button class="swatch olive" type="button" aria-label="Olive" aria-pressed="false" data-color="Olive"></button>
 </div><div id="selectedColor">Selected colour: White</div></div>
 <div class="field"><label for="size">SIZE</label><select id="size"><option>S</option><option>M</option><option selected>L</option><option>XL</option><option>XXL</option></select></div>
-<div class="coming">COMING SOON · NOT YET AVAILABLE TO ORDER</div>
-<p class="moq">Production note: minimum order quantity is 6 pieces total, with up to 3 colours in one batch. Product availability and final specifications will be confirmed before launch.</p>
+<div class="field"><label for="customerName">YOUR NAME</label><input id="customerName" type="text" autocomplete="name" placeholder="Enter your name" required></div>
+<div class="field"><label for="customerPhone">YOUR CONTACT NUMBER</label><input id="customerPhone" type="tel" autocomplete="tel" placeholder="Enter your phone number" required></div>
+<div class="field"><label for="quantity">QUANTITY</label><select id="quantity"><option value="1">1 piece</option><option value="2">2 pieces</option><option value="3">3 pieces</option><option value="4">4 pieces</option><option value="5">5 pieces</option><option value="6">6 pieces</option><option value="7">7 pieces</option><option value="8">8 pieces</option><option value="9">9 pieces</option><option value="10">10 pieces</option></select></div>
+<button class="coming" id="orderButton" type="button" style="width:100%;background:var(--gold);color:#101010;font-weight:bold;cursor:pointer">PLACE ORDER ON WHATSAPP</button>
+<p class="moq">Your order request will be sent to AUREVA on WhatsApp. We will confirm the total, availability and delivery details with you. No online payment is taken on this page.</p>
 </div>
 </article>
 </section>
@@ -94,6 +97,19 @@ footer{text-align:center;padding:35px 15px;border-top:1px solid #333;color:#888;
 <footer>© 2026 <span>AUREVA FASHION</span>. All Rights Reserved.</footer>
 <script>
 const fabric=document.getElementById('fabric'),price=document.getElementById('price');
+let selectedColor='White';
+document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('click',()=>{selectedColor=button.dataset.color;}));
+document.getElementById('orderButton').addEventListener('click',()=>{
+ const name=document.getElementById('customerName').value.trim();
+ const phone=document.getElementById('customerPhone').value.trim();
+ if(!name||!phone){alert('Please enter your name and contact number before placing your order.');return;}
+ const quantity=document.getElementById('quantity').value;
+ const fabricText=fabric.options[fabric.selectedIndex].text;
+ const size=document.getElementById('size').value;
+ const total=Number(fabric.value)*Number(quantity);
+ const message='Hello AUREVA FASHION! I would like to place an order.\n\nName: '+name+'\nContact number: '+phone+'\nProduct: AUREVA Signature Oversized Tee\nFabric: '+fabricText+'\nColour: '+selectedColor+'\nSize: '+size+'\nQuantity: '+quantity+' piece(s)\nEstimated total: ₦'+total.toLocaleString('en-NG')+'\n\nPlease confirm availability and delivery details.';
+ window.open('https://wa.me/2347081243959?text='+encodeURIComponent(message),'_blank');
+});
 fabric.addEventListener('change',()=>{price.textContent='₦'+Number(fabric.value).toLocaleString('en-NG')});
 document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('click',()=>{
 document.querySelectorAll('.swatch').forEach(item=>item.setAttribute('aria-pressed','false'));
