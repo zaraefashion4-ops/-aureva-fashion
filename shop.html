@@ -1,17 +1,104 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010"><title>Shop | AUREVA FASHION</title><meta name="description" content="Explore AUREVA FASHION men's clothing and men's fashion accessories.">
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Shop | AUREVA FASHION</title>
+<meta name="description" content="Explore AUREVA FASHION men's clothing and men's fashion accessories.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#101010;color:#f5f0e6;font-family:Arial,sans-serif;line-height:1.7}:root{--gold:#d6b875;--cream:#f5f0e6;--muted:#bcb8ae}header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;position:sticky;top:0;background:#101010;z-index:10}.logo{color:var(--gold);font-size:25px;letter-spacing:5px;font-weight:bold}nav a{color:var(--cream);text-decoration:none;margin-left:22px;font-size:13px;letter-spacing:1px}nav a:hover{color:var(--gold)}main{max-width:1120px;margin:auto;padding:75px 7% 90px}.tagline{color:var(--gold);letter-spacing:5px;font-size:12px;text-align:center}.intro{text-align:center;margin:16px auto 32px;max-width:720px}.intro h1{font-size:clamp(40px,8vw,70px);letter-spacing:5px;font-weight:500}.intro p{color:var(--muted);font-size:17px;margin-top:14px}.status{border:1px solid #51452e;padding:18px 20px;text-align:center;margin:35px 0 55px;color:var(--muted)}.status strong{color:var(--gold);font-weight:500;letter-spacing:2px}.section-title{text-align:center;color:var(--gold);font-size:25px;letter-spacing:4px;margin-bottom:10px}.section-sub{text-align:center;color:var(--muted);margin-bottom:30px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{border:1px solid #3b372f;background:#171717}.visual{aspect-ratio:4/5;background:linear-gradient(145deg,#28241d,#151515);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:#c4b38e;letter-spacing:3px;font-size:12px}.info{padding:20px}.info h2{font-size:17px;letter-spacing:2px;color:var(--gold);font-weight:500}.info p{font-size:14px;color:var(--muted);margin-top:7px}.footnote{text-align:center;margin:55px auto 0;max-width:720px;color:var(--muted);font-size:14px}.footnote a{color:var(--gold)}footer{text-align:center;padding:35px 15px;border-top:1px solid #333;color:#888;font-size:13px}footer span{color:var(--gold)}@media(max-width:650px){header{padding:20px 5%;flex-wrap:wrap;gap:12px}.logo{font-size:20px}nav a{margin-left:10px;font-size:11px}main{padding:55px 6% 70px}.grid{grid-template-columns:1fr}.visual{aspect-ratio:5/3}}
-</style></head><body>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#d6b875;--cream:#f5f0e6;--muted:#bcb8ae}
+body{background:#101010;color:var(--cream);font-family:Arial,sans-serif;line-height:1.7}
+header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;position:sticky;top:0;background:#101010;z-index:10}
+.logo{color:var(--gold);font-size:25px;letter-spacing:5px;font-weight:bold}
+nav a{color:var(--cream);text-decoration:none;margin-left:22px;font-size:13px;letter-spacing:1px}
+nav a:hover{color:var(--gold)}
+main{max-width:1120px;margin:auto;padding:75px 7% 90px}
+.tagline{color:var(--gold);letter-spacing:5px;font-size:12px;text-align:center}
+.intro{text-align:center;margin:16px auto 32px;max-width:720px}
+.intro h1{font-size:clamp(38px,8vw,68px);letter-spacing:4px;font-weight:500}
+.intro p{color:var(--muted);font-size:17px;margin-top:14px}
+.status{border:1px solid #51452e;padding:18px 20px;text-align:center;margin:35px 0 55px;color:var(--muted)}
+.status strong{color:var(--gold);font-weight:500;letter-spacing:2px}
+.section-title{text-align:center;color:var(--gold);font-size:25px;letter-spacing:4px;margin-bottom:10px}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:30px}
+.product{display:grid;grid-template-columns:1fr 1fr;border:1px solid #51452e;background:#171717;max-width:920px;margin:0 auto 55px}
+.product-art{min-height:470px;background:linear-gradient(145deg,#f5f3ee,#dedbd3);display:flex;align-items:center;justify-content:center;padding:28px;position:relative;overflow:hidden}
+.tee{width:230px;height:285px;background:#fff;position:relative;filter:drop-shadow(0 18px 18px #0003);clip-path:polygon(25% 0,39% 0,45% 8%,55% 8%,61% 0,75% 0,100% 19%,85% 42%,75% 34%,75% 100%,25% 100%,25% 34%,15% 42%,0 19%)}
+.tee:after{content:"♛";position:absolute;top:93px;left:0;right:0;text-align:center;color:#b79a58;font-size:19px}
+.art-label{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#665b43;font-size:10px;letter-spacing:3px}
+.product-info{padding:34px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px}
+.product-info h2{font-size:27px;line-height:1.25;font-weight:500;letter-spacing:1px;margin:8px 0}
+.description{color:var(--muted);font-size:14px;margin:12px 0 22px}
+.price{font-size:30px;color:var(--gold);margin:5px 0 2px}
+.price-note{font-size:12px;color:var(--muted);margin-bottom:22px}
+.field{margin:18px 0}
+.field label{display:block;font-size:12px;letter-spacing:2px;color:var(--cream);margin-bottom:8px}
+select{width:100%;padding:13px;background:#101010;border:1px solid #51452e;color:var(--cream);font-size:14px;border-radius:0}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #777;cursor:pointer;position:relative}
+.swatch[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:3px}
+.swatch.white{background:#fff}.swatch.black{background:#080808}.swatch.cream{background:#e9dfc9}.swatch.charcoal{background:#454545}.swatch.navy{background:#18283e}.swatch.olive{background:#69704b}
+#selectedColor{font-size:12px;color:var(--muted);margin-top:8px}
+.coming{display:block;text-align:center;border:1px solid var(--gold);color:var(--gold);padding:13px;letter-spacing:3px;font-size:12px;margin-top:24px}
+.moq{font-size:12px;color:var(--muted);margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border:1px solid #3b372f;background:#171717}
+.visual{aspect-ratio:4/5;background:linear-gradient(145deg,#28241d,#151515);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:#c4b38e;letter-spacing:3px;font-size:12px}
+.info{padding:20px}.info h3{font-size:17px;letter-spacing:2px;color:var(--gold);font-weight:500}.info p{font-size:14px;color:var(--muted);margin-top:7px}
+.footnote{text-align:center;margin:55px auto 0;max-width:720px;color:var(--muted);font-size:14px}
+.footnote a{color:var(--gold)}
+footer{text-align:center;padding:35px 15px;border-top:1px solid #333;color:#888;font-size:13px}footer span{color:var(--gold)}
+@media(max-width:720px){header{padding:20px 5%;flex-wrap:wrap;gap:12px}.logo{font-size:20px}nav a{margin-left:10px;font-size:11px}main{padding:55px 6% 70px}.product{grid-template-columns:1fr}.product-art{min-height:390px}.grid{grid-template-columns:1fr}.visual{aspect-ratio:5/3}.product-info{padding:25px}}
+</style>
+</head>
+<body>
 <header><a class="logo" href="index.html" style="text-decoration:none">AUREVA</a><nav><a href="index.html">HOME</a><a href="#collections">COLLECTIONS</a><a href="index.html#contact">CONTACT</a></nav></header>
 <main>
 <div class="intro"><div class="tagline">THE ART OF MODERN MENSWEAR</div><h1>THE AUREVA COLLECTION</h1><p>Modern men's clothing and fashion accessories, shaped by confidence, refined details and timeless design.</p></div>
-<div class="status"><strong>ONLINE STORE</strong> — OPEN TO EXPLORE. <br>Physical boutique coming soon in Ilorin, Kwara State, Nigeria.</div>
-<section id="collections"><h2 class="section-title">EXPLORE THE COLLECTIONS</h2><p class="section-sub">AUREVA focuses on men's clothing and men's fashion accessories.</p>
+<div class="status"><strong>COMING SOON</strong><br>Our online store and physical boutique are being prepared. Physical boutique planned for Ilorin, Kwara State, Nigeria.</div>
+<section id="signature">
+<h2 class="section-title">THE SIGNATURE PIECE</h2>
+<p class="section-sub">A first look at the AUREVA men's essentials.</p>
+<article class="product">
+<div class="product-art" role="img" aria-label="Minimal white oversized T-shirt concept with a small gold crown emblem"><div class="tee"></div><div class="art-label">AUREVA · DRESS BETTER. LIVE BOLDER.</div></div>
+<div class="product-info">
+<div class="eyebrow">AUREVA ESSENTIALS</div>
+<h2>AUREVA Signature Oversized Tee</h2>
+<p class="description">A clean oversized silhouette with a subtle signature crown detail. Select your preferred fabric weight, colour and size below.</p>
+<div class="field"><label for="fabric">FABRIC OPTION</label><select id="fabric"><option value="27000">250 GSM · Quality cotton — ₦27,000</option><option value="30000">300 GSM · Premium ready-made — ₦30,000</option></select></div>
+<div class="price" id="price">₦27,000</div><div class="price-note">Planned retail price per piece</div>
+<div class="field"><label>COLOUR</label><div class="swatches" aria-label="Choose colour">
+<button class="swatch white" type="button" aria-label="White" aria-pressed="true" data-color="White"></button>
+<button class="swatch black" type="button" aria-label="Black" aria-pressed="false" data-color="Black"></button>
+<button class="swatch cream" type="button" aria-label="Cream" aria-pressed="false" data-color="Cream"></button>
+<button class="swatch charcoal" type="button" aria-label="Charcoal" aria-pressed="false" data-color="Charcoal"></button>
+<button class="swatch navy" type="button" aria-label="Navy" aria-pressed="false" data-color="Navy"></button>
+<button class="swatch olive" type="button" aria-label="Olive" aria-pressed="false" data-color="Olive"></button>
+</div><div id="selectedColor">Selected colour: White</div></div>
+<div class="field"><label for="size">SIZE</label><select id="size"><option>S</option><option>M</option><option selected>L</option><option>XL</option><option>XXL</option></select></div>
+<div class="coming">COMING SOON · NOT YET AVAILABLE TO ORDER</div>
+<p class="moq">Production note: minimum order quantity is 6 pieces total, with up to 3 colours in one batch. Product availability and final specifications will be confirmed before launch.</p>
+</div>
+</article>
+</section>
+<section id="collections"><h2 class="section-title">MORE FROM AUREVA</h2><p class="section-sub">More men's clothing and accessories are being developed.</p>
 <div class="grid">
-<article class="card"><div class="visual"><img src="hoodie_shirt_06_black_button_shirt.jpg" alt="AUREVA men's shirt" style="width:100%;height:100%;object-fit:cover"></div><div class="info"><h2>MEN'S SHIRTS</h2><p>Modern shirt designs, including our signature short-sleeve direction.</p></div></article>
-<article class="card"><div class="visual"><img src="round_neck_01_black_gold.jpg" alt="AUREVA men's clothing" style="width:100%;height:100%;object-fit:cover"></div><div class="info"><h2>MEN'S CLOTHING</h2><p>Refined wardrobe pieces with a clean, contemporary point of view.</p></div></article>
-<article class="card"><div class="visual"><img src="footwear_accessories_01_black_gold_sneaker.jpg" alt="AUREVA fashion accessories" style="width:100%;height:100%;object-fit:cover"></div><div class="info"><h2>FASHION ACCESSORIES</h2><p>Considered finishing pieces to complement the AUREVA look.</p></div></article>
+<article class="card"><div class="visual">MEN'S SHIRTS</div><div class="info"><h3>MEN'S SHIRTS</h3><p>Modern shirt designs, including our signature short-sleeve direction.</p></div></article>
+<article class="card"><div class="visual">MEN'S CLOTHING</div><div class="info"><h3>MEN'S CLOTHING</h3><p>Refined wardrobe pieces with a clean, contemporary point of view.</p></div></article>
+<article class="card"><div class="visual">ACCESSORIES</div><div class="info"><h3>FASHION ACCESSORIES</h3><p>Considered finishing pieces to complement the AUREVA look.</p></div></article>
 </div></section>
-<p class="footnote">This shop page is currently a collection preview. Product ordering, live prices, inventory and online payment are not active yet. For enquiries, email <a href="mailto:aurevafashion@gmail.com">aurevafashion@gmail.com</a>.</p>
-</main><footer>© 2026 <span>AUREVA FASHION</span>. All Rights Reserved.</footer></body></html>
+<p class="footnote">Product ordering, inventory and online payment are not active yet. For enquiries, email <a href="mailto:aurevafashion@gmail.com">aurevafashion@gmail.com</a>.</p>
+</main>
+<footer>© 2026 <span>AUREVA FASHION</span>. All Rights Reserved.</footer>
+<script>
+const fabric=document.getElementById('fabric'),price=document.getElementById('price');
+fabric.addEventListener('change',()=>{price.textContent='₦'+Number(fabric.value).toLocaleString('en-NG')});
+document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('click',()=>{
+document.querySelectorAll('.swatch').forEach(item=>item.setAttribute('aria-pressed','false'));
+button.setAttribute('aria-pressed','true');
+document.getElementById('selectedColor').textContent='Selected colour: '+button.dataset.color;
+}));
+</script>
+</body></html>
