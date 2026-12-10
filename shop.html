@@ -122,6 +122,25 @@ header .logo{display:none!important}
 .hero-brand-mark .brand-crown{font-size:25px;line-height:23px}
 .hero-brand-mark .brand-a{font-size:40px;line-height:40px}
 @media(max-width:760px){header{gap:12px}.brand-lockup{margin:0 auto}.brand-emblem{width:39px;height:43px}.brand-name{font-size:18px;letter-spacing:3px}nav{order:3;width:100%}}
+
+/* AUREVA cart */
+.cart-launch{position:fixed;right:18px;bottom:18px;z-index:30;background:#fff;color:#080808;border:0;padding:14px 18px;font-weight:700;letter-spacing:1px;box-shadow:0 8px 28px #0009;cursor:pointer}
+.cart-launch span{display:inline-flex;min-width:22px;height:22px;border-radius:50%;background:#080808;color:#fff;align-items:center;justify-content:center;margin-left:8px}
+.cart-panel{position:fixed;inset:0 0 0 auto;width:min(430px,100%);height:100dvh;background:#101010;border-left:1px solid #555;z-index:40;padding:24px;transform:translateX(105%);transition:transform .25s;overflow:auto;box-shadow:-15px 0 45px #0009}
+.cart-panel.open{transform:translateX(0)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;padding-bottom:16px;margin-bottom:18px}
+.cart-head h2{font:24px Georgia,serif;letter-spacing:3px}
+.cart-close{background:none;color:#fff;border:1px solid #666;padding:8px 12px;cursor:pointer}
+.cart-line{border-bottom:1px solid #333;padding:15px 0;display:grid;grid-template-columns:1fr auto;gap:8px}
+.cart-line small{display:block;color:#aaa}
+.cart-line button{background:none;border:1px solid #777;color:#fff;padding:4px 9px;margin:8px 5px 0 0;cursor:pointer}
+.cart-total{display:flex;justify-content:space-between;font-size:19px;padding:20px 0;font-weight:bold}
+.cart-add{display:block;width:100%;margin-top:10px;padding:13px;background:#fff;color:#080808;border:1px solid #fff;letter-spacing:2px;font-weight:bold;cursor:pointer}
+.cart-empty{color:#aaa;padding:25px 0}
+.cart-checkout-note{color:#aaa;font-size:13px;line-height:1.6;margin:10px 0}
+.cart-panel input{width:100%;padding:12px;margin:7px 0;background:#171717;border:1px solid #555;color:#fff}
+@media(max-width:720px){.cart-launch{right:12px;bottom:12px;padding:12px 14px}}
+
 </style>
 </head>
 <body>
@@ -132,6 +151,20 @@ header .logo{display:none!important}
 </a>
 <nav><a href="index.html">HOME</a><a href="#signature">SHIRTS</a><a href="#joggers">JOGGERS</a><a href="#collections">COLLECTIONS</a><a href="#other-products">OTHER PRODUCTS</a><a href="index.html#contact">CONTACT</a></nav>
 <a class="contact-link" href="https://wa.me/2347081243959" target="_blank" rel="noopener">WHATSAPP · 0708 124 3959</a></header>
+
+<button class="cart-launch" id="cartLaunch" type="button" aria-label="Open shopping cart">CART <span id="cartCount">0</span></button>
+<aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
+ <div class="cart-head"><h2>YOUR CART</h2><button class="cart-close" id="cartClose" type="button">CLOSE</button></div>
+ <div id="cartItems"><p class="cart-empty">Your cart is empty.</p></div>
+ <div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">₦0</span></div>
+ <p class="cart-checkout-note">Card and bank-transfer checkout will be enabled after the secure Paystack connection is configured. You can still send your cart to AUREVA on WhatsApp.</p>
+ <label for="cartEmail">Email address</label><input id="cartEmail" type="email" placeholder="Your email address">
+ <label for="cartCustomerName">Full name</label><input id="cartCustomerName" type="text" placeholder="Your full name">
+ <label for="cartCustomerPhone">Phone number</label><input id="cartCustomerPhone" type="tel" placeholder="Your phone number">
+ <label for="cartDelivery">Delivery address</label><input id="cartDelivery" type="text" placeholder="Delivery address / city">
+ <button class="cart-add" id="cartWhatsApp" type="button">SEND CART ON WHATSAPP</button>
+</aside>
+
 <main>
 <div class="intro"><div class="tagline">THE ART OF MODERN MENSWEAR</div><h1>THE AUREVA COLLECTION</h1><p>Modern men's clothing and fashion accessories, shaped by confidence, refined details and timeless design.</p></div>
 <div class="status"><strong>ORDERS ARE NOW OPEN</strong><br>Send your order request directly to AUREVA on WhatsApp. We will confirm availability, production details and delivery before payment.</div>
@@ -158,6 +191,7 @@ header .logo{display:none!important}
 <div class="field"><label for="customerName">YOUR NAME</label><input id="customerName" type="text" autocomplete="name" placeholder="Enter your name" required></div>
 <div class="field"><label for="customerPhone">YOUR CONTACT NUMBER</label><input id="customerPhone" type="tel" autocomplete="tel" placeholder="Enter your phone number" required></div>
 <div class="field"><label for="quantity">QUANTITY</label><select id="quantity"><option value="1">1 piece</option><option value="2">2 pieces</option><option value="3">3 pieces</option><option value="4">4 pieces</option><option value="5">5 pieces</option><option value="6">6 pieces</option><option value="7">7 pieces</option><option value="8">8 pieces</option><option value="9">9 pieces</option><option value="10">10 pieces</option></select></div>
+<button class="cart-add" id="addTeeToCart" type="button">ADD TO CART</button>
 <button class="coming" id="orderButton" type="button" style="width:100%;background:var(--gold);color:#101010;font-weight:bold;cursor:pointer">PLACE ORDER ON WHATSAPP</button>
 <p class="moq">Your order request will be sent to AUREVA on WhatsApp. We will confirm the total, availability and delivery details with you. No online payment is taken on this page.</p>
 </div>
@@ -181,6 +215,7 @@ header .logo{display:none!important}
 <div class="field"><label for="joggerName">YOUR NAME</label><input id="joggerName" type="text" placeholder="Enter your name"></div>
 <div class="field"><label for="joggerPhone">YOUR CONTACT NUMBER</label><input id="joggerPhone" type="tel" placeholder="Enter your phone number"></div>
 <div class="field"><label for="joggerQuantity">QUANTITY</label><select id="joggerQuantity"><option value="1">1 piece</option><option value="2">2 pieces</option><option value="3">3 pieces</option><option value="4">4 pieces</option><option value="5">5 pieces</option><option value="6">6 pieces</option></select></div>
+<button class="cart-add" id="addJoggerToCart" type="button">ADD TO CART</button>
 <button class="coming" id="joggerOrderButton" type="button" style="width:100%;background:var(--gold);color:#101010;font-weight:bold;cursor:pointer">REQUEST JOGGERS ON WHATSAPP</button>
 <p class="moq">Planned manufacturing MOQ: 6 pieces. Requests are confirmed individually. No online payment is taken on this page.</p></div></article></section>
 <section id="collections"><h2 class="section-title">MORE FROM AUREVA</h2><p class="section-sub">More men's clothing and accessories are being developed.</p>
@@ -230,5 +265,42 @@ document.querySelectorAll('.swatch').forEach(item=>item.setAttribute('aria-press
 button.setAttribute('aria-pressed','true');
 document.getElementById('selectedColor').textContent='Selected colour: '+button.dataset.color;
 }));
+
+/* Cart state is kept on this device. Online payment activates after Paystack server credentials are configured. */
+(()=>{
+ const cartKey='aureva_cart_v1';let cart=[];
+ try{cart=JSON.parse(localStorage.getItem(cartKey)||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
+ const money=n=>'₦'+Number(n||0).toLocaleString('en-NG');
+ const save=()=>{localStorage.setItem(cartKey,JSON.stringify(cart));render();};
+ const panel=document.getElementById('cartPanel');
+ const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
+ const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');};
+ document.getElementById('cartLaunch').addEventListener('click',open);
+ document.getElementById('cartClose').addEventListener('click',close);
+ const add=(product,variant,price)=>{const key=product+'|'+variant;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,product,variant,price,qty:1});save();open();};
+ document.getElementById('addTeeToCart').addEventListener('click',()=>{const fabric=document.getElementById('fabric');add('AUREVA Signature Oversized Tee',fabric.options[fabric.selectedIndex].text+' · '+selectedColor+' · Size '+document.getElementById('size').value,Number(fabric.value));});
+ document.getElementById('addJoggerToCart').addEventListener('click',()=>{add('AUREVA Signature Joggers',joggerSelectedColor+' · Size '+document.getElementById('joggerSize').value,27000);});
+ function render(){
+  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
+  const host=document.getElementById('cartItems');
+  if(!cart.length){host.innerHTML='<p class="cart-empty">Your cart is empty.</p>';}
+  else{host.innerHTML=cart.map((x,i)=>'<div class="cart-line"><div><strong>'+x.product+'</strong><small>'+x.variant+'</small><small>'+money(x.price)+' each</small><button type="button" data-minus="'+i+'">−</button><b>'+x.qty+'</b><button type="button" data-plus="'+i+'">+</button><button type="button" data-remove="'+i+'">REMOVE</button></div><strong>'+money(x.price*x.qty)+'</strong></div>').join('');}
+  document.getElementById('cartSubtotal').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
+  host.querySelectorAll('[data-minus]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.minus;cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);save();}));
+  host.querySelectorAll('[data-plus]').forEach(b=>b.addEventListener('click',()=>{cart[+b.dataset.plus].qty++;save();}));
+  host.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{cart.splice(+b.dataset.remove,1);save();}));
+ }
+ document.getElementById('cartWhatsApp').addEventListener('click',()=>{
+  if(!cart.length){alert('Your cart is empty.');return;}
+  const name=document.getElementById('cartCustomerName').value.trim(),phone=document.getElementById('cartCustomerPhone').value.trim(),email=document.getElementById('cartEmail').value.trim(),address=document.getElementById('cartDelivery').value.trim();
+  if(!name||!phone||!email||!address){alert('Please complete your name, phone, email and delivery address.');return;}
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const lines=cart.map(x=>x.product+' — '+x.variant+' — '+x.qty+' × '+money(x.price)).join('\n');
+  const msg='Hello AUREVA FASHION! I would like to confirm this cart.\n\n'+lines+'\n\nSubtotal: '+money(total)+'\nName: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nDelivery address: '+address+'\n\nPlease confirm availability, delivery and payment details.';
+  window.open('https://wa.me/2347081243959?text='+encodeURIComponent(msg),'_blank');
+ });
+ render();
+})();
+
 </script>
 </body></html>
