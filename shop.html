@@ -13,6 +13,23 @@ header{padding:25px 7%;display:flex;justify-content:space-between;align-items:ce
 .logo{color:var(--gold);font-size:25px;letter-spacing:5px;font-weight:bold}
 nav a{color:var(--cream);text-decoration:none;margin-left:22px;font-size:13px;letter-spacing:1px}
 nav a:hover{color:var(--gold)}
+.contact-link{display:inline-flex;align-items:center;gap:8px;color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:1px;border:1px solid #51452e;padding:9px 13px;white-space:nowrap}
+.contact-link:hover{background:var(--gold);color:#101010}
+.product{border-radius:3px;overflow:hidden;box-shadow:0 18px 55px #0008}
+.product-art{background:#f2efe8}
+.product-art>img{max-width:100%;object-position:center}
+.jogger-art{background:linear-gradient(145deg,#383838,#171717)!important;min-height:500px!important;padding:26px!important}
+.jogger-art img{max-width:100%!important;max-height:540px;min-height:450px;object-fit:contain!important;filter:drop-shadow(0 22px 24px #0009);image-rendering:auto}
+.product-info{padding:clamp(24px,4vw,40px)}
+.product-info h2{font-size:clamp(25px,3vw,32px)}
+.swatch{width:34px;height:34px;border:2px solid #aaa}
+.swatch[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:4px}
+.coming{border-radius:2px;min-height:50px;transition:filter .2s,transform .2s}
+.coming:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.contact-strip{margin:34px auto 0;padding:20px;border:1px solid #51452e;text-align:center;background:#171717}
+.contact-strip p{color:var(--muted);font-size:13px;letter-spacing:1px}
+.contact-strip a{display:inline-block;color:var(--gold);font-weight:700;font-size:20px;letter-spacing:1px;text-decoration:none;margin-top:5px}
+@media(max-width:720px){.contact-link{font-size:11px;padding:7px 9px}.jogger-art{min-height:380px!important}.jogger-art img{min-height:340px;max-height:420px}.product-art>img{object-fit:contain!important;max-height:440px}.product-info{padding:24px}}
 main{max-width:1120px;margin:auto;padding:75px 7% 90px}
 .tagline{color:var(--gold);letter-spacing:5px;font-size:12px;text-align:center}
 .intro{text-align:center;margin:16px auto 32px;max-width:720px}
@@ -56,7 +73,7 @@ footer{text-align:center;padding:35px 15px;border-top:1px solid #333;color:#888;
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html" style="text-decoration:none">AUREVA</a><nav><a href="index.html">HOME</a><a href="#signature">SHIRTS</a><a href="#joggers">JOGGERS</a><a href="#collections">COLLECTIONS</a><a href="index.html#contact">CONTACT</a></nav></header>
+<header><a class="logo" href="index.html" style="text-decoration:none">AUREVA</a><nav><a href="index.html">HOME</a><a href="#signature">SHIRTS</a><a href="#joggers">JOGGERS</a><a href="#collections">COLLECTIONS</a><a href="index.html#contact">CONTACT</a></nav><a class="contact-link" href="https://wa.me/2347081243959" target="_blank" rel="noopener">WHATSAPP · 0708 124 3959</a></header>
 <main>
 <div class="intro"><div class="tagline">THE ART OF MODERN MENSWEAR</div><h1>THE AUREVA COLLECTION</h1><p>Modern men's clothing and fashion accessories, shaped by confidence, refined details and timeless design.</p></div>
 <div class="status"><strong>ORDERS ARE NOW OPEN</strong><br>Send your order request directly to AUREVA on WhatsApp. We will confirm availability, production details and delivery before payment.</div>
@@ -114,7 +131,7 @@ footer{text-align:center;padding:35px 15px;border-top:1px solid #333;color:#888;
 <article class="card"><div class="visual">MEN'S CLOTHING</div><div class="info"><h3>MEN'S CLOTHING</h3><p>Refined wardrobe pieces with a clean, contemporary point of view.</p></div></article>
 <article class="card"><div class="visual">ACCESSORIES</div><div class="info"><h3>FASHION ACCESSORIES</h3><p>Considered finishing pieces to complement the AUREVA look.</p></div></article>
 </div></section>
-<p class="footnote">AUREVA FASHION is now available. For product enquiries and orders, contact <a href="mailto:zaraefashion4@gmail.com">zaraefashion4@gmail.com</a>.</p>
+<div class="contact-strip"><p>CONTACT AUREVA FASHION · WHATSAPP ORDERS & ENQUIRIES</p><a href="https://wa.me/2347081243959" target="_blank" rel="noopener">+234 708 124 3959</a></div>\n<p class="footnote">AUREVA FASHION is now available. For product enquiries and orders, contact <a href="mailto:zaraefashion4@gmail.com">zaraefashion4@gmail.com</a>.</p>
 </main>
 <footer>© 2026 <span>AUREVA FASHION</span>. All Rights Reserved.</footer>
 <script>
