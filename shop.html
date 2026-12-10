@@ -43,6 +43,8 @@ select{width:100%;padding:13px;background:#101010;border:1px solid #51452e;color
 #selectedColor{font-size:12px;color:var(--muted);margin-top:8px}
 .coming{display:block;text-align:center;border:1px solid var(--gold);color:var(--gold);padding:13px;letter-spacing:3px;font-size:12px;margin-top:24px}
 .moq{font-size:12px;color:var(--muted);margin-top:16px}
+
+.jogger-art{width:100%;min-height:470px;display:flex;align-items:center;justify-content:center;background:#292929;padding:22px}.jogger-art svg{width:min(100%,390px);height:430px;filter:drop-shadow(0 16px 18px #0005)}.jogger-art .fabric{fill:#f7f6f2;stroke:#d9d5cd;stroke-width:2}.jogger-art .brand{fill:#b78b2e;font-family:Georgia,serif;font-weight:bold}.jogger-colors .swatch.brown{background:#76543b}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{border:1px solid #3b372f;background:#171717}
 .visual{aspect-ratio:4/5;background:linear-gradient(145deg,#28241d,#151515);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:#c4b38e;letter-spacing:3px;font-size:12px}
@@ -86,6 +88,35 @@ footer{text-align:center;padding:35px 15px;border-top:1px solid #333;color:#888;
 </div>
 </article>
 </section>
+<section id="joggers">
+<h2 class="section-title">AUREVA SIGNATURE JOGGERS</h2><p class="section-sub">Premium everyday comfort with a refined AUREVA finish.</p>
+<article class="product">
+<div class="product-art" style="padding:0;background:#292929"><div class="jogger-art">
+<svg viewBox="0 0 360 450" role="img" aria-label="AUREVA joggers with gold crown and vertical branding">
+<path class="fabric" id="joggerFabric" d="M83 28 Q180 10 277 28 L291 125 L269 252 L260 392 Q232 410 204 392 L184 250 L176 250 L156 392 Q128 410 100 392 L91 252 L69 125 Z"/>
+<path d="M83 28 Q180 49 277 28 L281 62 Q180 83 79 62Z" fill="#e6e3dc" stroke="#d1cdc5" stroke-width="2"/>
+<path d="M158 58 L158 112 M202 58 L202 112" stroke="#c49a3a" stroke-width="4" stroke-linecap="round"/>
+<path d="M225 145 l9 -13 10 9 9 -18 9 18 10 -9 9 13z" fill="#c49a3a"/><text class="brand" x="225" y="167" font-size="15">AUREVA</text>
+<text class="brand" transform="translate(122 285) rotate(90)" font-size="25" letter-spacing="2">AUREVA</text>
+<path d="M100 392 Q128 408 156 392 L156 414 Q128 429 100 414Z M204 392 Q232 408 260 392 L260 414 Q232 429 204 414Z" fill="#e6e3dc" stroke="#d1cdc5" stroke-width="2"/>
+</svg></div><div class="art-label" style="background:#101010;color:#d6b875;padding:8px">AUREVA · DRESS BETTER. LIVE BOLDER.</div></div>
+<div class="product-info"><div class="eyebrow">AUREVA ESSENTIALS</div><h2>AUREVA Signature Joggers</h2>
+<p class="description">A clean tapered jogger with an elastic waistband, adjustable drawcords, subtle gold crown logo and vertical AUREVA branding down the leg.</p>
+<div class="price">₦27,000</div><div class="price-note">Selling price per piece · includes ₦10,000 planned profit</div>
+<div class="field"><label>COLOUR</label><div class="swatches jogger-colors">
+<button class="swatch white" type="button" aria-label="White" aria-pressed="true" data-jogger-color="White" data-fill="#f7f6f2"></button>
+<button class="swatch black" type="button" aria-label="Black" aria-pressed="false" data-jogger-color="Black" data-fill="#171717"></button>
+<button class="swatch cream" type="button" aria-label="Cream" aria-pressed="false" data-jogger-color="Cream" data-fill="#e9dfc9"></button>
+<button class="swatch charcoal" type="button" aria-label="Charcoal" aria-pressed="false" data-jogger-color="Charcoal" data-fill="#555555"></button>
+<button class="swatch navy" type="button" aria-label="Navy" aria-pressed="false" data-jogger-color="Navy" data-fill="#18283e"></button>
+<button class="swatch brown" type="button" aria-label="Brown" aria-pressed="false" data-jogger-color="Brown" data-fill="#76543b"></button>
+</div><div id="joggerSelectedColor">Selected colour: White</div></div>
+<div class="field"><label for="joggerSize">SIZE</label><select id="joggerSize"><option>S</option><option>M</option><option selected>L</option><option>XL</option><option>XXL</option></select></div>
+<div class="field"><label for="joggerName">YOUR NAME</label><input id="joggerName" type="text" placeholder="Enter your name"></div>
+<div class="field"><label for="joggerPhone">YOUR CONTACT NUMBER</label><input id="joggerPhone" type="tel" placeholder="Enter your phone number"></div>
+<div class="field"><label for="joggerQuantity">QUANTITY</label><select id="joggerQuantity"><option value="1">1 piece</option><option value="2">2 pieces</option><option value="3">3 pieces</option><option value="4">4 pieces</option><option value="5">5 pieces</option><option value="6">6 pieces</option></select></div>
+<button class="coming" id="joggerOrderButton" type="button" style="width:100%;background:var(--gold);color:#101010;font-weight:bold;cursor:pointer">REQUEST JOGGERS ON WHATSAPP</button>
+<p class="moq">Planned manufacturing MOQ: 6 pieces. Requests are confirmed individually. No online payment is taken on this page.</p></div></article></section>
 <section id="collections"><h2 class="section-title">MORE FROM AUREVA</h2><p class="section-sub">More men's clothing and accessories are being developed.</p>
 <div class="grid">
 <article class="card"><div class="visual">MEN'S SHIRTS</div><div class="info"><h3>MEN'S SHIRTS</h3><p>Modern shirt designs, including our signature short-sleeve direction.</p></div></article>
@@ -96,6 +127,9 @@ footer{text-align:center;padding:35px 15px;border-top:1px solid #333;color:#888;
 </main>
 <footer>© 2026 <span>AUREVA FASHION</span>. All Rights Reserved.</footer>
 <script>
+
+let joggerSelectedColor='White';document.querySelectorAll('[data-jogger-color]').forEach(button=>button.addEventListener('click',()=>{joggerSelectedColor=button.dataset.joggerColor;document.querySelectorAll('[data-jogger-color]').forEach(item=>item.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');document.getElementById('joggerSelectedColor').textContent='Selected colour: '+joggerSelectedColor;document.getElementById('joggerFabric').style.fill=button.dataset.fill;}));
+document.getElementById('joggerOrderButton').addEventListener('click',()=>{const name=document.getElementById('joggerName').value.trim(),phone=document.getElementById('joggerPhone').value.trim();if(!name||!phone){alert('Please enter your name and contact number.');return;}const quantity=Number(document.getElementById('joggerQuantity').value),size=document.getElementById('joggerSize').value,total=27000*quantity;const message='Hello AUREVA FASHION! I would like to request an order.\n\nName: '+name+'\nContact number: '+phone+'\nProduct: AUREVA Signature Joggers\nColour: '+joggerSelectedColor+'\nSize: '+size+'\nQuantity: '+quantity+' piece(s)\nEstimated total: ₦'+total.toLocaleString('en-NG')+'\n\nPlease confirm availability and delivery details.';window.open('https://wa.me/2347081243959?text='+encodeURIComponent(message),'_blank');});
 const fabric=document.getElementById('fabric'),price=document.getElementById('price');
 let selectedColor='White';
 document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('click',()=>{selectedColor=button.dataset.color;}));
