@@ -73,11 +73,27 @@ section{border-top-color:#292929!important}
 .other-products{border-top-color:#383838!important}
 .other-item h3{color:#fff!important}
 footer{border-top-color:#303030!important;color:#999!important}
+
+.brand-lockup{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;color:#fff}
+.brand-emblem{width:45px;height:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;color:#fff;border:1px solid #777;border-radius:50% 50% 4px 4px}
+.brand-crown{font-size:17px;line-height:15px;color:#fff;transform:scaleX(1.2)}
+.brand-a{font-family:Georgia,serif;font-size:25px;line-height:25px;font-weight:700}
+.brand-name{font-family:Georgia,serif;font-size:21px;letter-spacing:4px;line-height:1.05;color:#fff}
+.brand-name span{display:block;text-align:center;font:9px Arial,sans-serif;letter-spacing:4px;margin-top:5px;color:#bdbdbd}
+header .logo{display:none!important}
+.hero-brand-mark{display:flex;justify-content:center;margin:0 auto 24px}
+.hero-brand-mark .brand-emblem{width:72px;height:78px}
+.hero-brand-mark .brand-crown{font-size:25px;line-height:23px}
+.hero-brand-mark .brand-a{font-size:40px;line-height:40px}
+@media(max-width:760px){header{gap:12px}.brand-lockup{margin:0 auto}.brand-emblem{width:39px;height:43px}.brand-name{font-size:18px;letter-spacing:3px}nav{order:3;width:100%}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">AUREVA</div>
+  <a class="brand-lockup" href="index.html" aria-label="AUREVA FASHION home">
+    <span class="brand-emblem" aria-hidden="true"><span class="brand-crown">♛</span><span class="brand-a">A</span></span>
+    <span class="brand-name">AUREVA<span>FASHION</span></span>
+  </a>
   <nav>
     <a href="shop.html">SHOP</a>
     <a href="#about">ABOUT</a>
