@@ -135,7 +135,7 @@ header .logo{display:none!important}
 .cart-line small{display:block;color:#aaa}
 .cart-line button{background:none;border:1px solid #777;color:#fff;padding:4px 9px;margin:8px 5px 0 0;cursor:pointer}.cart-controls{display:flex;align-items:center;gap:7px;margin-top:8px}.cart-controls b{min-width:20px;text-align:center}.cart-controls button{margin:0}.cart-panel .field{margin-top:20px}.cart-panel label{display:block;color:#ddd;font-size:12px;margin:8px 0 4px}
 .cart-total{display:flex;justify-content:space-between;font-size:19px;padding:20px 0;font-weight:bold}
-.cart-add{display:block;width:100%;margin-top:10px;padding:13px;background:#fff;color:#080808;border:1px solid #fff;letter-spacing:2px;font-weight:bold;cursor:pointer}
+.cart-add{display:block;width:100%;margin-top:10px;padding:13px;background:#fff;color:#080808;border:1px solid #fff;letter-spacing:2px;font-weight:bold;cursor:pointer}.cart-add:disabled{opacity:.45;cursor:not-allowed}#paystackCheckout{background:#e8c979;border-color:#e8c979;color:#080808}
 .cart-empty{color:#aaa;padding:25px 0}
 .cart-checkout-note{color:#aaa;font-size:13px;line-height:1.6;margin:10px 0}
 .cart-panel input{width:100%;padding:12px;margin:7px 0;background:#171717;border:1px solid #555;color:#fff}
@@ -162,7 +162,7 @@ header .logo{display:none!important}
  <label for="cartCustomerName">Full name</label><input id="cartCustomerName" type="text" placeholder="Your full name">
  <label for="cartCustomerPhone">Phone number</label><input id="cartCustomerPhone" type="tel" placeholder="Your phone number">
  <label for="cartDelivery">Delivery address</label><input id="cartDelivery" type="text" placeholder="Delivery address / city">
- <button class="cart-add" id="cartWhatsApp" type="button">SEND CART ON WHATSAPP</button>
+ <button class="cart-add" id="paystackCheckout" type="button">PAY SECURELY WITH PAYSTACK</button><p id="paymentMessage" class="cart-checkout-note" role="status">Secure card and supported payment methods. Payment is confirmed by Paystack.</p><button class="cart-add" id="cartWhatsApp" type="button">SEND CART ON WHATSAPP</button>
 </aside>
 
 <main>
@@ -276,10 +276,10 @@ document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('cl
  const save=()=>{localStorage.setItem(cartKey,JSON.stringify(cart));render();};
  const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
  const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');};
- const add=(product,variant,unitPrice,qty=1)=>{
+ const add=(product,variant,unitPrice,qty=1,sku='')=>{
   const key=product+'|'+variant;
   const found=cart.find(x=>x.key===key);
-  if(found)found.qty+=qty;else cart.push({key,product,variant,price:unitPrice,qty});
+  if(found)found.qty+=qty;else cart.push({key,product,variant,price:unitPrice,qty,sku});
   save();open();
  };
  document.getElementById('cartLaunch').addEventListener('click',open);
@@ -287,11 +287,11 @@ document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('cl
  document.getElementById('cartCurrency').addEventListener('change',e=>{checkoutCurrency=e.target.value;render();});
  document.getElementById('addTeeToCart').addEventListener('click',()=>{
   const qty=Number(document.getElementById('quantity').value);
-  add('AUREVA Signature Oversized Tee',fabric.options[fabric.selectedIndex].text+' · '+selectedColor+' · Size '+document.getElementById('size').value,Number(fabric.value),qty);
+  add('AUREVA Signature Oversized Tee',fabric.options[fabric.selectedIndex].text+' · '+selectedColor+' · Size '+document.getElementById('size').value,Number(fabric.value),qty,Number(fabric.value)===30000?'tee300':'tee250');
  });
  document.getElementById('addJoggerToCart').addEventListener('click',()=>{
   const qty=Number(document.getElementById('joggerQuantity').value||1);
-  add('AUREVA Signature Joggers',joggerSelectedColor+' · Size '+document.getElementById('joggerSize').value,27000,qty);
+  add('AUREVA Signature Joggers',joggerSelectedColor+' · Size '+document.getElementById('joggerSize').value,27000,qty,'joggers');
  });
  function render(){
   const count=cart.reduce((sum,item)=>sum+item.qty,0);
@@ -309,6 +309,22 @@ document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('cl
   checkout.disabled=!cart.length;
   checkout.style.opacity=cart.length?'1':'.45';
  }
+ document.getElementById('paystackCheckout').addEventListener('click',async()=>{
+  if(!cart.length){alert('Your cart is empty. Add products first.');return;}
+  const name=document.getElementById('cartCustomerName').value.trim();
+  const phone=document.getElementById('cartCustomerPhone').value.trim();
+  const email=document.getElementById('cartEmail').value.trim();
+  const address=document.getElementById('cartDelivery').value.trim();
+  if(!name||!phone||!email||!address){alert('Please complete your name, phone, email and delivery address.');return;}
+  const button=document.getElementById('paystackCheckout'),message=document.getElementById('paymentMessage');
+  button.disabled=true;button.textContent='CONNECTING TO PAYSTACK…';message.textContent='Preparing your secure checkout. Please wait.';
+  try{
+   const response=await fetch('/api/paystack/initialize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,name,phone,address,currency:checkoutCurrency,items:cart.map(item=>({sku:item.sku,variant:item.variant,quantity:item.qty}))})});
+   const result=await response.json();
+   if(!response.ok||!result.authorization_url)throw new Error(result.message||'Could not start payment. Please try again.');
+   window.location.assign(result.authorization_url);
+  }catch(error){message.textContent=error.message||'Payment could not be started. You can still send your cart by WhatsApp.';button.disabled=false;button.textContent='PAY SECURELY WITH PAYSTACK';}
+ });
  document.getElementById('cartWhatsApp').addEventListener('click',()=>{
   if(!cart.length){alert('Your cart is empty. Add at least one product first.');return;}
   const name=document.getElementById('cartCustomerName').value.trim();
