@@ -49,7 +49,7 @@ main{max-width:1120px;margin:auto;padding:75px 7% 90px}
 .product-info h2{font-size:27px;line-height:1.25;font-weight:500;letter-spacing:1px;margin:8px 0}
 .description{color:var(--muted);font-size:14px;margin:12px 0 22px}
 .price{font-size:30px;color:var(--gold);margin:5px 0 2px}
-.price-note{font-size:12px;color:var(--muted);margin-bottom:22px}
+.price-note{font-size:12px;color:var(--muted);margin-bottom:22px}.dual-price{font-size:20px;color:#ddd}
 .field{margin:18px 0}
 .field label{display:block;font-size:12px;letter-spacing:2px;color:var(--cream);margin-bottom:8px}
 select{width:100%;padding:13px;background:#101010;border:1px solid #51452e;color:var(--cream);font-size:14px;border-radius:0}
@@ -156,7 +156,7 @@ header .logo{display:none!important}
 <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
  <div class="cart-head"><h2>YOUR CART</h2><button class="cart-close" id="cartClose" type="button">CLOSE</button></div>
  <div id="cartItems"><p class="cart-empty">Your cart is empty.</p></div>
- <div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">₦0</span></div>
+ <div class="field"><label for="cartCurrency">CHECKOUT CURRENCY</label><select id="cartCurrency"><option value="NGN">Naira (₦)</option><option value="USD">US Dollar ($)</option></select><p class="cart-checkout-note">Both currency values are shown for comparison. Choose your preferred currency for the order request.</p></div><div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">₦0</span></div>
  <p class="cart-checkout-note">Card and bank-transfer checkout will be enabled after the secure Paystack connection is configured. You can still send your cart to AUREVA on WhatsApp.</p>
  <label for="cartEmail">Email address</label><input id="cartEmail" type="email" placeholder="Your email address">
  <label for="cartCustomerName">Full name</label><input id="cartCustomerName" type="text" placeholder="Your full name">
@@ -178,7 +178,7 @@ header .logo{display:none!important}
 <h2>AUREVA Signature Oversized Tee</h2>
 <p class="description">A clean oversized silhouette with a subtle signature crown detail. Select your preferred fabric weight, colour and size below.</p>
 <div class="field"><label for="fabric">FABRIC OPTION</label><select id="fabric"><option value="27000">250 GSM · Quality cotton — ₦27,000</option><option value="30000">300 GSM · Premium ready-made — ₦30,000</option></select></div>
-<div class="price" id="price">₦27,000</div><div class="price-note">Indicative price per piece; availability confirmed on WhatsApp</div>
+<div class="price" id="price">₦27,000 <span class="dual-price">· $19</span></div><div class="price-note">USD estimate based on a guide rate of ₦1,400 per $1. Final payment conversion may differ.</div>
 <div class="field"><label>COLOUR</label><div class="swatches" aria-label="Choose colour">
 <button class="swatch white" type="button" aria-label="White" aria-pressed="true" data-color="White"></button>
 <button class="swatch black" type="button" aria-label="Black" aria-pressed="false" data-color="Black"></button>
@@ -203,7 +203,7 @@ header .logo{display:none!important}
 <div class="product-art" style="padding:0;background:#292929"><div class="jogger-art" style="background:#292929;padding:18px"><img src="data:image/jpeg;base64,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" alt="AUREVA joggers in black, cream, forest green, white and brown" style="display:block;width:100%;height:100%;min-height:430px;object-fit:contain"></div><div class="art-label" style="background:#101010;color:#d6b875;padding:8px">FIVE AUREVA COLOURS · DRESS BETTER. LIVE BOLDER.</div></div>
 <div class="product-info"><div class="eyebrow">AUREVA ESSENTIALS</div><h2>AUREVA Signature Joggers</h2>
 <p class="description">A clean tapered jogger with an elastic waistband, adjustable drawcords, subtle gold crown logo and vertical AUREVA branding down the leg.</p>
-<div class="price">₦27,000</div><div class="price-note">Selling price per piece · includes ₦10,000 planned profit</div>
+<div class="price">₦27,000 <span class="dual-price">· $19</span></div><div class="price-note">USD estimate based on a guide rate of ₦1,400 per $1. Final payment conversion may differ.</div>
 <div class="field"><label>COLOUR</label><div class="swatches jogger-colors">
 <button class="swatch black" type="button" aria-label="Black" aria-pressed="true" data-jogger-color="Black"></button>
 <button class="swatch cream" type="button" aria-label="Cream" aria-pressed="false" data-jogger-color="Cream"></button>
@@ -259,7 +259,7 @@ document.getElementById('orderButton').addEventListener('click',()=>{
  const message='Hello AUREVA FASHION! I would like to place an order.\n\nName: '+name+'\nContact number: '+phone+'\nProduct: AUREVA Signature Oversized Tee\nFabric: '+fabricText+'\nColour: '+selectedColor+'\nSize: '+size+'\nQuantity: '+quantity+' piece(s)\nEstimated total: ₦'+total.toLocaleString('en-NG')+'\n\nPlease confirm availability and delivery details.';
  window.open('https://wa.me/2347081243959?text='+encodeURIComponent(message),'_blank');
 });
-fabric.addEventListener('change',()=>{price.textContent='₦'+Number(fabric.value).toLocaleString('en-NG')});
+fabric.addEventListener('change',()=>{const n=Number(fabric.value);price.innerHTML='₦'+n.toLocaleString('en-NG')+' <span class="dual-price">· 
 document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('click',()=>{
 document.querySelectorAll('.swatch').forEach(item=>item.setAttribute('aria-pressed','false'));
 button.setAttribute('aria-pressed','true');
@@ -270,7 +270,117 @@ document.getElementById('selectedColor').textContent='Selected colour: '+button.
 (()=>{
  const cartKey='aureva_cart_v1';let cart=[];
  try{cart=JSON.parse(localStorage.getItem(cartKey)||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
- const money=n=>'₦'+Number(n||0).toLocaleString('en-NG');
+ const FX_RATE=1400;let checkoutCurrency='NGN';const money=n=>checkoutCurrency==='USD'?'
+ const save=()=>{localStorage.setItem(cartKey,JSON.stringify(cart));render();};
+ const panel=document.getElementById('cartPanel');
+ const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
+ const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');};
+ document.getElementById('cartCurrency').addEventListener('change',e=>{checkoutCurrency=e.target.value;render();});document.getElementById('cartLaunch').addEventListener('click',open);
+ document.getElementById('cartClose').addEventListener('click',close);
+ const add=(product,variant,price)=>{const key=product+'|'+variant;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,product,variant,price,qty:1});save();open();};
+ document.getElementById('addTeeToCart').addEventListener('click',()=>{const fabric=document.getElementById('fabric');add('AUREVA Signature Oversized Tee',fabric.options[fabric.selectedIndex].text+' · '+selectedColor+' · Size '+document.getElementById('size').value,Number(fabric.value));});
+ document.getElementById('addJoggerToCart').addEventListener('click',()=>{add('AUREVA Signature Joggers',joggerSelectedColor+' · Size '+document.getElementById('joggerSize').value,27000);});
+ function render(){
+  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
+  const host=document.getElementById('cartItems');
+  if(!cart.length){host.innerHTML='<p class="cart-empty">Your cart is empty.</p>';}
+  else{host.innerHTML=cart.map((x,i)=>'<div class="cart-line"><div><strong>'+x.product+'</strong><small>'+x.variant+'</small><small>'+money(x.price)+' each</small><button type="button" data-minus="'+i+'">−</button><b>'+x.qty+'</b><button type="button" data-plus="'+i+'">+</button><button type="button" data-remove="'+i+'">REMOVE</button></div><strong>'+money(x.price*x.qty)+'</strong></div>').join('');}
+  document.getElementById('cartSubtotal').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
+  host.querySelectorAll('[data-minus]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.minus;cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);save();}));
+  host.querySelectorAll('[data-plus]').forEach(b=>b.addEventListener('click',()=>{cart[+b.dataset.plus].qty++;save();}));
+  host.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{cart.splice(+b.dataset.remove,1);save();}));
+ }
+ document.getElementById('cartWhatsApp').addEventListener('click',()=>{
+  if(!cart.length){alert('Your cart is empty.');return;}
+  const name=document.getElementById('cartCustomerName').value.trim(),phone=document.getElementById('cartCustomerPhone').value.trim(),email=document.getElementById('cartEmail').value.trim(),address=document.getElementById('cartDelivery').value.trim();
+  if(!name||!phone||!email||!address){alert('Please complete your name, phone, email and delivery address.');return;}
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const lines=cart.map(x=>x.product+' — '+x.variant+' — '+x.qty+' × '+money(x.price)).join('\n');
+  const msg='Hello AUREVA FASHION! I would like to confirm this cart.\n\n'+lines+'\n\nSubtotal: '+money(total)+'\nName: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nDelivery address: '+address+'\n\nPlease confirm availability, delivery and payment details.';
+  window.open('https://wa.me/2347081243959?text='+encodeURIComponent(msg),'_blank');
+ });
+ render();
+})();
+
+</script>
+</body></html>+(Number(n||0)/FX_RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'₦'+Number(n||0).toLocaleString('en-NG');
+ const save=()=>{localStorage.setItem(cartKey,JSON.stringify(cart));render();};
+ const panel=document.getElementById('cartPanel');
+ const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
+ const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');};
+ document.getElementById('cartLaunch').addEventListener('click',open);
+ document.getElementById('cartClose').addEventListener('click',close);
+ const add=(product,variant,price)=>{const key=product+'|'+variant;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,product,variant,price,qty:1});save();open();};
+ document.getElementById('addTeeToCart').addEventListener('click',()=>{const fabric=document.getElementById('fabric');add('AUREVA Signature Oversized Tee',fabric.options[fabric.selectedIndex].text+' · '+selectedColor+' · Size '+document.getElementById('size').value,Number(fabric.value));});
+ document.getElementById('addJoggerToCart').addEventListener('click',()=>{add('AUREVA Signature Joggers',joggerSelectedColor+' · Size '+document.getElementById('joggerSize').value,27000);});
+ function render(){
+  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
+  const host=document.getElementById('cartItems');
+  if(!cart.length){host.innerHTML='<p class="cart-empty">Your cart is empty.</p>';}
+  else{host.innerHTML=cart.map((x,i)=>'<div class="cart-line"><div><strong>'+x.product+'</strong><small>'+x.variant+'</small><small>'+money(x.price)+' each</small><button type="button" data-minus="'+i+'">−</button><b>'+x.qty+'</b><button type="button" data-plus="'+i+'">+</button><button type="button" data-remove="'+i+'">REMOVE</button></div><strong>'+money(x.price*x.qty)+'</strong></div>').join('');}
+  document.getElementById('cartSubtotal').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
+  host.querySelectorAll('[data-minus]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.minus;cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);save();}));
+  host.querySelectorAll('[data-plus]').forEach(b=>b.addEventListener('click',()=>{cart[+b.dataset.plus].qty++;save();}));
+  host.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{cart.splice(+b.dataset.remove,1);save();}));
+ }
+ document.getElementById('cartWhatsApp').addEventListener('click',()=>{
+  if(!cart.length){alert('Your cart is empty.');return;}
+  const name=document.getElementById('cartCustomerName').value.trim(),phone=document.getElementById('cartCustomerPhone').value.trim(),email=document.getElementById('cartEmail').value.trim(),address=document.getElementById('cartDelivery').value.trim();
+  if(!name||!phone||!email||!address){alert('Please complete your name, phone, email and delivery address.');return;}
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const lines=cart.map(x=>x.product+' — '+x.variant+' — '+x.qty+' × '+money(x.price)).join('\n');
+  const msg='Hello AUREVA FASHION! I would like to confirm this cart.\n\n'+lines+'\n\nSubtotal: '+money(total)+'\nName: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nDelivery address: '+address+'\n\nPlease confirm availability, delivery and payment details.';
+  window.open('https://wa.me/2347081243959?text='+encodeURIComponent(msg),'_blank');
+ });
+ render();
+})();
+
+</script>
+</body></html>+Math.round(n/1400)+'</span>';});
+document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('click',()=>{
+document.querySelectorAll('.swatch').forEach(item=>item.setAttribute('aria-pressed','false'));
+button.setAttribute('aria-pressed','true');
+document.getElementById('selectedColor').textContent='Selected colour: '+button.dataset.color;
+}));
+
+/* Cart state is kept on this device. Online payment activates after Paystack server credentials are configured. */
+(()=>{
+ const cartKey='aureva_cart_v1';let cart=[];
+ try{cart=JSON.parse(localStorage.getItem(cartKey)||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
+ const FX_RATE=1400;let checkoutCurrency='NGN';const money=n=>checkoutCurrency==='USD'?'
+ const save=()=>{localStorage.setItem(cartKey,JSON.stringify(cart));render();};
+ const panel=document.getElementById('cartPanel');
+ const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
+ const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');};
+ document.getElementById('cartCurrency').addEventListener('change',e=>{checkoutCurrency=e.target.value;render();});document.getElementById('cartLaunch').addEventListener('click',open);
+ document.getElementById('cartClose').addEventListener('click',close);
+ const add=(product,variant,price)=>{const key=product+'|'+variant;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,product,variant,price,qty:1});save();open();};
+ document.getElementById('addTeeToCart').addEventListener('click',()=>{const fabric=document.getElementById('fabric');add('AUREVA Signature Oversized Tee',fabric.options[fabric.selectedIndex].text+' · '+selectedColor+' · Size '+document.getElementById('size').value,Number(fabric.value));});
+ document.getElementById('addJoggerToCart').addEventListener('click',()=>{add('AUREVA Signature Joggers',joggerSelectedColor+' · Size '+document.getElementById('joggerSize').value,27000);});
+ function render(){
+  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
+  const host=document.getElementById('cartItems');
+  if(!cart.length){host.innerHTML='<p class="cart-empty">Your cart is empty.</p>';}
+  else{host.innerHTML=cart.map((x,i)=>'<div class="cart-line"><div><strong>'+x.product+'</strong><small>'+x.variant+'</small><small>'+money(x.price)+' each</small><button type="button" data-minus="'+i+'">−</button><b>'+x.qty+'</b><button type="button" data-plus="'+i+'">+</button><button type="button" data-remove="'+i+'">REMOVE</button></div><strong>'+money(x.price*x.qty)+'</strong></div>').join('');}
+  document.getElementById('cartSubtotal').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
+  host.querySelectorAll('[data-minus]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.minus;cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);save();}));
+  host.querySelectorAll('[data-plus]').forEach(b=>b.addEventListener('click',()=>{cart[+b.dataset.plus].qty++;save();}));
+  host.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{cart.splice(+b.dataset.remove,1);save();}));
+ }
+ document.getElementById('cartWhatsApp').addEventListener('click',()=>{
+  if(!cart.length){alert('Your cart is empty.');return;}
+  const name=document.getElementById('cartCustomerName').value.trim(),phone=document.getElementById('cartCustomerPhone').value.trim(),email=document.getElementById('cartEmail').value.trim(),address=document.getElementById('cartDelivery').value.trim();
+  if(!name||!phone||!email||!address){alert('Please complete your name, phone, email and delivery address.');return;}
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const lines=cart.map(x=>x.product+' — '+x.variant+' — '+x.qty+' × '+money(x.price)).join('\n');
+  const msg='Hello AUREVA FASHION! I would like to confirm this cart.\n\n'+lines+'\n\nSubtotal: '+money(total)+'\nName: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nDelivery address: '+address+'\n\nPlease confirm availability, delivery and payment details.';
+  window.open('https://wa.me/2347081243959?text='+encodeURIComponent(msg),'_blank');
+ });
+ render();
+})();
+
+</script>
+</body></html>+(Number(n||0)/FX_RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'₦'+Number(n||0).toLocaleString('en-NG');
  const save=()=>{localStorage.setItem(cartKey,JSON.stringify(cart));render();};
  const panel=document.getElementById('cartPanel');
  const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
