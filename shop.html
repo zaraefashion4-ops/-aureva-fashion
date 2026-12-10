@@ -133,7 +133,7 @@ header .logo{display:none!important}
 .cart-close{background:none;color:#fff;border:1px solid #666;padding:8px 12px;cursor:pointer}
 .cart-line{border-bottom:1px solid #333;padding:15px 0;display:grid;grid-template-columns:1fr auto;gap:8px}
 .cart-line small{display:block;color:#aaa}
-.cart-line button{background:none;border:1px solid #777;color:#fff;padding:4px 9px;margin:8px 5px 0 0;cursor:pointer}
+.cart-line button{background:none;border:1px solid #777;color:#fff;padding:4px 9px;margin:8px 5px 0 0;cursor:pointer}.cart-controls{display:flex;align-items:center;gap:7px;margin-top:8px}.cart-controls b{min-width:20px;text-align:center}.cart-controls button{margin:0}.cart-panel .field{margin-top:20px}.cart-panel label{display:block;color:#ddd;font-size:12px;margin:8px 0 4px}
 .cart-total{display:flex;justify-content:space-between;font-size:19px;padding:20px 0;font-weight:bold}
 .cart-add{display:block;width:100%;margin-top:10px;padding:13px;background:#fff;color:#080808;border:1px solid #fff;letter-spacing:2px;font-weight:bold;cursor:pointer}
 .cart-empty{color:#aaa;padding:25px 0}
@@ -154,7 +154,7 @@ header .logo{display:none!important}
 
 <button class="cart-launch" id="cartLaunch" type="button" aria-label="Open shopping cart">CART <span id="cartCount">0</span></button>
 <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
- <div class="cart-head"><h2>YOUR CART</h2><button class="cart-close" id="cartClose" type="button">CLOSE</button></div>
+ <div class="cart-head"><h2>YOUR CART</h2><button class="cart-close" id="cartClose" type="button">CONTINUE SHOPPING</button></div>
  <div id="cartItems"><p class="cart-empty">Your cart is empty.</p></div>
  <div class="field"><label for="cartCurrency">CHECKOUT CURRENCY</label><select id="cartCurrency"><option value="NGN">Naira (₦)</option><option value="USD">US Dollar ($)</option></select><p class="cart-checkout-note">Both currency values are shown for comparison. Choose your preferred currency for the order request.</p></div><div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">₦0</span></div>
  <p class="cart-checkout-note">Card and bank-transfer checkout will be enabled after the secure Paystack connection is configured. You can still send your cart to AUREVA on WhatsApp.</p>
@@ -192,7 +192,7 @@ header .logo{display:none!important}
 <div class="field"><label for="customerPhone">YOUR CONTACT NUMBER</label><input id="customerPhone" type="tel" autocomplete="tel" placeholder="Enter your phone number" required></div>
 <div class="field"><label for="quantity">QUANTITY</label><select id="quantity"><option value="1">1 piece</option><option value="2">2 pieces</option><option value="3">3 pieces</option><option value="4">4 pieces</option><option value="5">5 pieces</option><option value="6">6 pieces</option><option value="7">7 pieces</option><option value="8">8 pieces</option><option value="9">9 pieces</option><option value="10">10 pieces</option></select></div>
 <button class="cart-add" id="addTeeToCart" type="button">ADD TO CART</button>
-<button class="coming" id="orderButton" type="button" style="width:100%;background:var(--gold);color:#101010;font-weight:bold;cursor:pointer">PLACE ORDER ON WHATSAPP</button>
+<button class="coming" id="orderButton" type="button" style="width:100%;background:var(--gold);color:#101010;font-weight:bold;cursor:pointer">ADD TO CART ABOVE</button>
 <p class="moq">Your order request will be sent to AUREVA on WhatsApp. We will confirm the total, availability and delivery details with you. No online payment is taken on this page.</p>
 </div>
 </article>
@@ -216,7 +216,7 @@ header .logo{display:none!important}
 <div class="field"><label for="joggerPhone">YOUR CONTACT NUMBER</label><input id="joggerPhone" type="tel" placeholder="Enter your phone number"></div>
 <div class="field"><label for="joggerQuantity">QUANTITY</label><select id="joggerQuantity"><option value="1">1 piece</option><option value="2">2 pieces</option><option value="3">3 pieces</option><option value="4">4 pieces</option><option value="5">5 pieces</option><option value="6">6 pieces</option></select></div>
 <button class="cart-add" id="addJoggerToCart" type="button">ADD TO CART</button>
-<button class="coming" id="joggerOrderButton" type="button" style="width:100%;background:var(--gold);color:#101010;font-weight:bold;cursor:pointer">REQUEST JOGGERS ON WHATSAPP</button>
+<button class="coming" id="joggerOrderButton" type="button" style="width:100%;background:var(--gold);color:#101010;font-weight:bold;cursor:pointer">ADD TO CART ABOVE</button>
 <p class="moq">Planned manufacturing MOQ: 6 pieces. Requests are confirmed individually. No online payment is taken on this page.</p></div></article></section>
 <section id="collections"><h2 class="section-title">MORE FROM AUREVA</h2><p class="section-sub">More men's clothing and accessories are being developed.</p>
 <div class="grid">
@@ -242,175 +242,86 @@ header .logo{display:none!important}
 </main>
 <footer>© 2026 <span>AUREVA FASHION</span>. All Rights Reserved.</footer>
 <script>
-
-let joggerSelectedColor='Black';document.querySelectorAll('[data-jogger-color]').forEach(button=>button.addEventListener('click',()=>{joggerSelectedColor=button.dataset.joggerColor;document.querySelectorAll('[data-jogger-color]').forEach(item=>item.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');document.getElementById('joggerSelectedColor').textContent='Selected colour: '+joggerSelectedColor;}));
-document.getElementById('joggerOrderButton').addEventListener('click',()=>{const name=document.getElementById('joggerName').value.trim(),phone=document.getElementById('joggerPhone').value.trim();if(!name||!phone){alert('Please enter your name and contact number.');return;}const quantity=Number(document.getElementById('joggerQuantity').value),size=document.getElementById('joggerSize').value,total=27000*quantity;const message='Hello AUREVA FASHION! I would like to request an order.\n\nName: '+name+'\nContact number: '+phone+'\nProduct: AUREVA Signature Joggers\nColour: '+joggerSelectedColor+'\nSize: '+size+'\nQuantity: '+quantity+' piece(s)\nEstimated total: ₦'+total.toLocaleString('en-NG')+'\n\nPlease confirm availability and delivery details.';window.open('https://wa.me/2347081243959?text='+encodeURIComponent(message),'_blank');});
+let joggerSelectedColor='Black';
+document.querySelectorAll('[data-jogger-color]').forEach(button=>button.addEventListener('click',()=>{
+ joggerSelectedColor=button.dataset.joggerColor;
+ document.querySelectorAll('[data-jogger-color]').forEach(item=>item.setAttribute('aria-pressed','false'));
+ button.setAttribute('aria-pressed','true');
+ document.getElementById('joggerSelectedColor').textContent='Selected colour: '+joggerSelectedColor;
+}));
 const fabric=document.getElementById('fabric'),price=document.getElementById('price');
 let selectedColor='White';
 document.querySelectorAll('#signature .swatch').forEach(button=>button.addEventListener('click',()=>{selectedColor=button.dataset.color;}));
-document.getElementById('orderButton').addEventListener('click',()=>{
- const name=document.getElementById('customerName').value.trim();
- const phone=document.getElementById('customerPhone').value.trim();
- if(!name||!phone){alert('Please enter your name and contact number before placing your order.');return;}
- const quantity=document.getElementById('quantity').value;
- const fabricText=fabric.options[fabric.selectedIndex].text;
- const size=document.getElementById('size').value;
- const total=Number(fabric.value)*Number(quantity);
- const message='Hello AUREVA FASHION! I would like to place an order.\n\nName: '+name+'\nContact number: '+phone+'\nProduct: AUREVA Signature Oversized Tee\nFabric: '+fabricText+'\nColour: '+selectedColor+'\nSize: '+size+'\nQuantity: '+quantity+' piece(s)\nEstimated total: ₦'+total.toLocaleString('en-NG')+'\n\nPlease confirm availability and delivery details.';
- window.open('https://wa.me/2347081243959?text='+encodeURIComponent(message),'_blank');
+fabric.addEventListener('change',()=>{
+ const n=Number(fabric.value);
+ price.innerHTML='₦'+n.toLocaleString('en-NG')+' <span class="dual-price">· $'+Math.round(n/1400)+'</span>';
 });
-fabric.addEventListener('change',()=>{const n=Number(fabric.value);price.innerHTML='₦'+n.toLocaleString('en-NG')+' <span class="dual-price">· 
 document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('click',()=>{
-document.querySelectorAll('.swatch').forEach(item=>item.setAttribute('aria-pressed','false'));
-button.setAttribute('aria-pressed','true');
-document.getElementById('selectedColor').textContent='Selected colour: '+button.dataset.color;
+ document.querySelectorAll('.swatch').forEach(item=>item.setAttribute('aria-pressed','false'));
+ button.setAttribute('aria-pressed','true');
+ const label=document.getElementById('selectedColor');
+ if(label)label.textContent='Selected colour: '+button.dataset.color;
 }));
-
-/* Cart state is kept on this device. Online payment activates after Paystack server credentials are configured. */
 (()=>{
- const cartKey='aureva_cart_v1';let cart=[];
+ const cartKey='aureva_cart_v1';
+ let cart=[];
  try{cart=JSON.parse(localStorage.getItem(cartKey)||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
- const FX_RATE=1400;let checkoutCurrency='NGN';const money=n=>checkoutCurrency==='USD'?'
- const save=()=>{localStorage.setItem(cartKey,JSON.stringify(cart));render();};
+ const FX_RATE=1400;
+ let checkoutCurrency='NGN';
+ const money=n=>checkoutCurrency==='USD'
+  ? '$'+(Number(n||0)/FX_RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+  : '₦'+Number(n||0).toLocaleString('en-NG');
  const panel=document.getElementById('cartPanel');
+ const host=document.getElementById('cartItems');
+ const save=()=>{localStorage.setItem(cartKey,JSON.stringify(cart));render();};
  const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
  const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');};
- document.getElementById('cartCurrency').addEventListener('change',e=>{checkoutCurrency=e.target.value;render();});document.getElementById('cartLaunch').addEventListener('click',open);
- document.getElementById('cartClose').addEventListener('click',close);
- const add=(product,variant,price)=>{const key=product+'|'+variant;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,product,variant,price,qty:1});save();open();};
- document.getElementById('addTeeToCart').addEventListener('click',()=>{const fabric=document.getElementById('fabric');add('AUREVA Signature Oversized Tee',fabric.options[fabric.selectedIndex].text+' · '+selectedColor+' · Size '+document.getElementById('size').value,Number(fabric.value));});
- document.getElementById('addJoggerToCart').addEventListener('click',()=>{add('AUREVA Signature Joggers',joggerSelectedColor+' · Size '+document.getElementById('joggerSize').value,27000);});
- function render(){
-  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
-  const host=document.getElementById('cartItems');
-  if(!cart.length){host.innerHTML='<p class="cart-empty">Your cart is empty.</p>';}
-  else{host.innerHTML=cart.map((x,i)=>'<div class="cart-line"><div><strong>'+x.product+'</strong><small>'+x.variant+'</small><small>'+money(x.price)+' each</small><button type="button" data-minus="'+i+'">−</button><b>'+x.qty+'</b><button type="button" data-plus="'+i+'">+</button><button type="button" data-remove="'+i+'">REMOVE</button></div><strong>'+money(x.price*x.qty)+'</strong></div>').join('');}
-  document.getElementById('cartSubtotal').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
-  host.querySelectorAll('[data-minus]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.minus;cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);save();}));
-  host.querySelectorAll('[data-plus]').forEach(b=>b.addEventListener('click',()=>{cart[+b.dataset.plus].qty++;save();}));
-  host.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{cart.splice(+b.dataset.remove,1);save();}));
- }
- document.getElementById('cartWhatsApp').addEventListener('click',()=>{
-  if(!cart.length){alert('Your cart is empty.');return;}
-  const name=document.getElementById('cartCustomerName').value.trim(),phone=document.getElementById('cartCustomerPhone').value.trim(),email=document.getElementById('cartEmail').value.trim(),address=document.getElementById('cartDelivery').value.trim();
-  if(!name||!phone||!email||!address){alert('Please complete your name, phone, email and delivery address.');return;}
-  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
-  const lines=cart.map(x=>x.product+' — '+x.variant+' — '+x.qty+' × '+money(x.price)).join('\n');
-  const msg='Hello AUREVA FASHION! I would like to confirm this cart.\n\n'+lines+'\n\nSubtotal: '+money(total)+'\nName: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nDelivery address: '+address+'\n\nPlease confirm availability, delivery and payment details.';
-  window.open('https://wa.me/2347081243959?text='+encodeURIComponent(msg),'_blank');
- });
- render();
-})();
-
-</script>
-</body></html>+(Number(n||0)/FX_RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'₦'+Number(n||0).toLocaleString('en-NG');
- const save=()=>{localStorage.setItem(cartKey,JSON.stringify(cart));render();};
- const panel=document.getElementById('cartPanel');
- const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
- const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');};
+ const add=(product,variant,unitPrice,qty=1)=>{
+  const key=product+'|'+variant;
+  const found=cart.find(x=>x.key===key);
+  if(found)found.qty+=qty;else cart.push({key,product,variant,price:unitPrice,qty});
+  save();open();
+ };
  document.getElementById('cartLaunch').addEventListener('click',open);
  document.getElementById('cartClose').addEventListener('click',close);
- const add=(product,variant,price)=>{const key=product+'|'+variant;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,product,variant,price,qty:1});save();open();};
- document.getElementById('addTeeToCart').addEventListener('click',()=>{const fabric=document.getElementById('fabric');add('AUREVA Signature Oversized Tee',fabric.options[fabric.selectedIndex].text+' · '+selectedColor+' · Size '+document.getElementById('size').value,Number(fabric.value));});
- document.getElementById('addJoggerToCart').addEventListener('click',()=>{add('AUREVA Signature Joggers',joggerSelectedColor+' · Size '+document.getElementById('joggerSize').value,27000);});
+ document.getElementById('cartCurrency').addEventListener('change',e=>{checkoutCurrency=e.target.value;render();});
+ document.getElementById('addTeeToCart').addEventListener('click',()=>{
+  const qty=Number(document.getElementById('quantity').value);
+  add('AUREVA Signature Oversized Tee',fabric.options[fabric.selectedIndex].text+' · '+selectedColor+' · Size '+document.getElementById('size').value,Number(fabric.value),qty);
+ });
+ document.getElementById('addJoggerToCart').addEventListener('click',()=>{
+  const qty=Number(document.getElementById('joggerQuantity').value||1);
+  add('AUREVA Signature Joggers',joggerSelectedColor+' · Size '+document.getElementById('joggerSize').value,27000,qty);
+ });
  function render(){
-  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
-  const host=document.getElementById('cartItems');
-  if(!cart.length){host.innerHTML='<p class="cart-empty">Your cart is empty.</p>';}
-  else{host.innerHTML=cart.map((x,i)=>'<div class="cart-line"><div><strong>'+x.product+'</strong><small>'+x.variant+'</small><small>'+money(x.price)+' each</small><button type="button" data-minus="'+i+'">−</button><b>'+x.qty+'</b><button type="button" data-plus="'+i+'">+</button><button type="button" data-remove="'+i+'">REMOVE</button></div><strong>'+money(x.price*x.qty)+'</strong></div>').join('');}
-  document.getElementById('cartSubtotal').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
-  host.querySelectorAll('[data-minus]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.minus;cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);save();}));
-  host.querySelectorAll('[data-plus]').forEach(b=>b.addEventListener('click',()=>{cart[+b.dataset.plus].qty++;save();}));
-  host.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{cart.splice(+b.dataset.remove,1);save();}));
+  const count=cart.reduce((sum,item)=>sum+item.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  if(!cart.length){host.innerHTML='<p class="cart-empty">Your cart is empty. Add products to start your order.</p>';}
+  else{
+   host.innerHTML=cart.map((item,index)=>'<div class="cart-line"><div><strong>'+item.product+'</strong><small>'+item.variant+'</small><small>'+money(item.price)+' each</small><div class="cart-controls"><button type="button" data-minus="'+index+'" aria-label="Decrease quantity">−</button><b>'+item.qty+'</b><button type="button" data-plus="'+index+'" aria-label="Increase quantity">+</button><button type="button" data-remove="'+index+'">REMOVE</button></div></div><strong>'+money(item.price*item.qty)+'</strong></div>').join('');
+  }
+  const subtotal=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+  document.getElementById('cartSubtotal').textContent=money(subtotal);
+  host.querySelectorAll('[data-minus]').forEach(button=>button.addEventListener('click',()=>{const item=cart[Number(button.dataset.minus)];item.qty--;if(item.qty<=0)cart.splice(Number(button.dataset.minus),1);save();}));
+  host.querySelectorAll('[data-plus]').forEach(button=>button.addEventListener('click',()=>{cart[Number(button.dataset.plus)].qty++;save();}));
+  host.querySelectorAll('[data-remove]').forEach(button=>button.addEventListener('click',()=>{cart.splice(Number(button.dataset.remove),1);save();}));
+  const checkout=document.getElementById('cartWhatsApp');
+  checkout.disabled=!cart.length;
+  checkout.style.opacity=cart.length?'1':'.45';
  }
  document.getElementById('cartWhatsApp').addEventListener('click',()=>{
-  if(!cart.length){alert('Your cart is empty.');return;}
-  const name=document.getElementById('cartCustomerName').value.trim(),phone=document.getElementById('cartCustomerPhone').value.trim(),email=document.getElementById('cartEmail').value.trim(),address=document.getElementById('cartDelivery').value.trim();
+  if(!cart.length){alert('Your cart is empty. Add at least one product first.');return;}
+  const name=document.getElementById('cartCustomerName').value.trim();
+  const phone=document.getElementById('cartCustomerPhone').value.trim();
+  const email=document.getElementById('cartEmail').value.trim();
+  const address=document.getElementById('cartDelivery').value.trim();
   if(!name||!phone||!email||!address){alert('Please complete your name, phone, email and delivery address.');return;}
-  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
-  const lines=cart.map(x=>x.product+' — '+x.variant+' — '+x.qty+' × '+money(x.price)).join('\n');
-  const msg='Hello AUREVA FASHION! I would like to confirm this cart.\n\n'+lines+'\n\nSubtotal: '+money(total)+'\nName: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nDelivery address: '+address+'\n\nPlease confirm availability, delivery and payment details.';
+  const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+  const lines=cart.map(item=>item.product+' — '+item.variant+' — '+item.qty+' × '+money(item.price)+' = '+money(item.price*item.qty)).join('\n');
+  const msg='Hello AUREVA FASHION! I am ready to place this order.\n\nORDER ITEMS\n'+lines+'\n\nSubtotal: '+money(total)+'\nCurrency selected: '+checkoutCurrency+'\n\nCUSTOMER DETAILS\nName: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nDelivery address: '+address+'\n\nPlease confirm stock, delivery fee and final payment instructions.';
   window.open('https://wa.me/2347081243959?text='+encodeURIComponent(msg),'_blank');
  });
  render();
 })();
-
-</script>
-</body></html>+Math.round(n/1400)+'</span>';});
-document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('click',()=>{
-document.querySelectorAll('.swatch').forEach(item=>item.setAttribute('aria-pressed','false'));
-button.setAttribute('aria-pressed','true');
-document.getElementById('selectedColor').textContent='Selected colour: '+button.dataset.color;
-}));
-
-/* Cart state is kept on this device. Online payment activates after Paystack server credentials are configured. */
-(()=>{
- const cartKey='aureva_cart_v1';let cart=[];
- try{cart=JSON.parse(localStorage.getItem(cartKey)||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
- const FX_RATE=1400;let checkoutCurrency='NGN';const money=n=>checkoutCurrency==='USD'?'
- const save=()=>{localStorage.setItem(cartKey,JSON.stringify(cart));render();};
- const panel=document.getElementById('cartPanel');
- const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
- const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');};
- document.getElementById('cartCurrency').addEventListener('change',e=>{checkoutCurrency=e.target.value;render();});document.getElementById('cartLaunch').addEventListener('click',open);
- document.getElementById('cartClose').addEventListener('click',close);
- const add=(product,variant,price)=>{const key=product+'|'+variant;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,product,variant,price,qty:1});save();open();};
- document.getElementById('addTeeToCart').addEventListener('click',()=>{const fabric=document.getElementById('fabric');add('AUREVA Signature Oversized Tee',fabric.options[fabric.selectedIndex].text+' · '+selectedColor+' · Size '+document.getElementById('size').value,Number(fabric.value));});
- document.getElementById('addJoggerToCart').addEventListener('click',()=>{add('AUREVA Signature Joggers',joggerSelectedColor+' · Size '+document.getElementById('joggerSize').value,27000);});
- function render(){
-  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
-  const host=document.getElementById('cartItems');
-  if(!cart.length){host.innerHTML='<p class="cart-empty">Your cart is empty.</p>';}
-  else{host.innerHTML=cart.map((x,i)=>'<div class="cart-line"><div><strong>'+x.product+'</strong><small>'+x.variant+'</small><small>'+money(x.price)+' each</small><button type="button" data-minus="'+i+'">−</button><b>'+x.qty+'</b><button type="button" data-plus="'+i+'">+</button><button type="button" data-remove="'+i+'">REMOVE</button></div><strong>'+money(x.price*x.qty)+'</strong></div>').join('');}
-  document.getElementById('cartSubtotal').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
-  host.querySelectorAll('[data-minus]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.minus;cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);save();}));
-  host.querySelectorAll('[data-plus]').forEach(b=>b.addEventListener('click',()=>{cart[+b.dataset.plus].qty++;save();}));
-  host.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{cart.splice(+b.dataset.remove,1);save();}));
- }
- document.getElementById('cartWhatsApp').addEventListener('click',()=>{
-  if(!cart.length){alert('Your cart is empty.');return;}
-  const name=document.getElementById('cartCustomerName').value.trim(),phone=document.getElementById('cartCustomerPhone').value.trim(),email=document.getElementById('cartEmail').value.trim(),address=document.getElementById('cartDelivery').value.trim();
-  if(!name||!phone||!email||!address){alert('Please complete your name, phone, email and delivery address.');return;}
-  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
-  const lines=cart.map(x=>x.product+' — '+x.variant+' — '+x.qty+' × '+money(x.price)).join('\n');
-  const msg='Hello AUREVA FASHION! I would like to confirm this cart.\n\n'+lines+'\n\nSubtotal: '+money(total)+'\nName: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nDelivery address: '+address+'\n\nPlease confirm availability, delivery and payment details.';
-  window.open('https://wa.me/2347081243959?text='+encodeURIComponent(msg),'_blank');
- });
- render();
-})();
-
-</script>
-</body></html>+(Number(n||0)/FX_RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'₦'+Number(n||0).toLocaleString('en-NG');
- const save=()=>{localStorage.setItem(cartKey,JSON.stringify(cart));render();};
- const panel=document.getElementById('cartPanel');
- const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
- const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');};
- document.getElementById('cartLaunch').addEventListener('click',open);
- document.getElementById('cartClose').addEventListener('click',close);
- const add=(product,variant,price)=>{const key=product+'|'+variant;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,product,variant,price,qty:1});save();open();};
- document.getElementById('addTeeToCart').addEventListener('click',()=>{const fabric=document.getElementById('fabric');add('AUREVA Signature Oversized Tee',fabric.options[fabric.selectedIndex].text+' · '+selectedColor+' · Size '+document.getElementById('size').value,Number(fabric.value));});
- document.getElementById('addJoggerToCart').addEventListener('click',()=>{add('AUREVA Signature Joggers',joggerSelectedColor+' · Size '+document.getElementById('joggerSize').value,27000);});
- function render(){
-  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
-  const host=document.getElementById('cartItems');
-  if(!cart.length){host.innerHTML='<p class="cart-empty">Your cart is empty.</p>';}
-  else{host.innerHTML=cart.map((x,i)=>'<div class="cart-line"><div><strong>'+x.product+'</strong><small>'+x.variant+'</small><small>'+money(x.price)+' each</small><button type="button" data-minus="'+i+'">−</button><b>'+x.qty+'</b><button type="button" data-plus="'+i+'">+</button><button type="button" data-remove="'+i+'">REMOVE</button></div><strong>'+money(x.price*x.qty)+'</strong></div>').join('');}
-  document.getElementById('cartSubtotal').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
-  host.querySelectorAll('[data-minus]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.minus;cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);save();}));
-  host.querySelectorAll('[data-plus]').forEach(b=>b.addEventListener('click',()=>{cart[+b.dataset.plus].qty++;save();}));
-  host.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{cart.splice(+b.dataset.remove,1);save();}));
- }
- document.getElementById('cartWhatsApp').addEventListener('click',()=>{
-  if(!cart.length){alert('Your cart is empty.');return;}
-  const name=document.getElementById('cartCustomerName').value.trim(),phone=document.getElementById('cartCustomerPhone').value.trim(),email=document.getElementById('cartEmail').value.trim(),address=document.getElementById('cartDelivery').value.trim();
-  if(!name||!phone||!email||!address){alert('Please complete your name, phone, email and delivery address.');return;}
-  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
-  const lines=cart.map(x=>x.product+' — '+x.variant+' — '+x.qty+' × '+money(x.price)).join('\n');
-  const msg='Hello AUREVA FASHION! I would like to confirm this cart.\n\n'+lines+'\n\nSubtotal: '+money(total)+'\nName: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nDelivery address: '+address+'\n\nPlease confirm availability, delivery and payment details.';
-  window.open('https://wa.me/2347081243959?text='+encodeURIComponent(msg),'_blank');
- });
- render();
-})();
-
 </script>
 </body></html>
