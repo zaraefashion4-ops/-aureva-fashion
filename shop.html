@@ -326,7 +326,8 @@ document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('cl
  };
  const orderMessage=(details,paid)=>{
   const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
-  const lines=cart.map(item=>item.product+' — '+item.variant+' — '+item.qty+' × '+money(item.price)+' = '+money(item.price*item.qty)).join('\\n');
+  const productPage='https://aureva-preview.aurevafashion.workers.dev/shop';
+  const lines=cart.map(item=>{const imagePage=item.sku==='joggers'?productPage+'#joggers':productPage+'#signature';return item.product+' — '+item.variant+' — '+item.qty+' × '+money(item.price)+' = '+money(item.price*item.qty)+'\\nProduct photo: '+imagePage;}).join('\\n\\n');
   return 'Hello AUREVA FASHION! '+(paid?'I have made a bank transfer and will attach my payment receipt.':'I would like to place an order and confirm payment details.')+'\\n\\nORDER ITEMS\\n'+lines+'\\n\\nNaira subtotal: ₦'+total.toLocaleString('en-NG')+'\\n\\nBANK TRANSFER DETAILS\\nBank: UBA\\nAccount name: Omoyajowo Sunday Olamide\\nAccount number: 2392123091\\n\\nCUSTOMER DETAILS\\nName: '+details.name+'\\nPhone: '+details.phone+'\\nEmail: '+(details.email||'Not provided')+'\\nDelivery address: '+details.address+'\\n\\nPlease confirm availability and delivery fee. '+(paid?'I will attach my transfer receipt here.':'Please confirm the final amount before I transfer.');
  };
  document.getElementById('copyBankAccount').addEventListener('click',async()=>{
