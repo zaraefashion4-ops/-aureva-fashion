@@ -157,12 +157,19 @@ header .logo{display:none!important}
  <div class="cart-head"><h2>YOUR CART</h2><button class="cart-close" id="cartClose" type="button">CONTINUE SHOPPING</button></div>
  <div id="cartItems"><p class="cart-empty">Your cart is empty.</p></div>
  <div class="field"><label for="cartCurrency">CHECKOUT CURRENCY</label><select id="cartCurrency"><option value="NGN">Naira (₦)</option><option value="USD">US Dollar ($)</option></select><p class="cart-checkout-note">Both currency values are shown for comparison. Choose your preferred currency for the order request.</p></div><div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">₦0</span></div>
- <p class="cart-checkout-note">Card and bank-transfer checkout will be enabled after the secure Paystack connection is configured. You can still send your cart to AUREVA on WhatsApp.</p>
- <label for="cartEmail">Email address</label><input id="cartEmail" type="email" placeholder="Your email address">
+ <p class="cart-checkout-note">Pay directly to AUREVA by bank transfer. After transferring, send your order and payment receipt to WhatsApp for confirmation.</p>
+ <label for="cartEmail">Email address (optional)</label><input id="cartEmail" type="email" placeholder="Your email address">
  <label for="cartCustomerName">Full name</label><input id="cartCustomerName" type="text" placeholder="Your full name">
  <label for="cartCustomerPhone">Phone number</label><input id="cartCustomerPhone" type="tel" placeholder="Your phone number">
  <label for="cartDelivery">Delivery address</label><input id="cartDelivery" type="text" placeholder="Delivery address / city">
- <button class="cart-add" id="paystackCheckout" type="button">PAY SECURELY WITH PAYSTACK</button><p id="paymentMessage" class="cart-checkout-note" role="status">Secure card and supported payment methods. Payment is confirmed by Paystack.</p><button class="cart-add" id="cartWhatsApp" type="button">SEND CART ON WHATSAPP</button>
+ <div style="border:1px solid #555;padding:16px;margin:18px 0;background:#171717">
+  <strong style="letter-spacing:2px">AUREVA BANK TRANSFER</strong>
+  <p class="cart-checkout-note">Bank: <strong style="color:#fff">UBA</strong><br>Account name: <strong style="color:#fff">Omoyajowo Sunday Olamide</strong><br>Account number: <strong style="color:#fff" id="aurevaAccountNumber">2392123091</strong></p>
+  <button class="cart-add" id="copyBankAccount" type="button">COPY ACCOUNT NUMBER</button>
+  <p class="cart-checkout-note">Please transfer the exact Naira subtotal shown above. Confirm the order and delivery fee with AUREVA before making payment.</p>
+ </div>
+ <button class="cart-add" id="bankTransferWhatsApp" type="button">I'VE PAID — SEND ORDER & PROOF ON WHATSAPP</button>
+ <button class="cart-add" id="cartWhatsApp" type="button" style="background:#171717;color:#fff">ORDER VIA WHATSAPP (PAYMENT LATER)</button>
 </aside>
 
 <main>
@@ -309,33 +316,32 @@ document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('cl
   checkout.disabled=!cart.length;
   checkout.style.opacity=cart.length?'1':'.45';
  }
- document.getElementById('paystackCheckout').addEventListener('click',async()=>{
-  if(!cart.length){alert('Your cart is empty. Add products first.');return;}
+ const customerDetails=()=>{
   const name=document.getElementById('cartCustomerName').value.trim();
   const phone=document.getElementById('cartCustomerPhone').value.trim();
   const email=document.getElementById('cartEmail').value.trim();
   const address=document.getElementById('cartDelivery').value.trim();
-  if(!name||!phone||!email||!address){alert('Please complete your name, phone, email and delivery address.');return;}
-  const button=document.getElementById('paystackCheckout'),message=document.getElementById('paymentMessage');
-  button.disabled=true;button.textContent='CONNECTING TO PAYSTACK…';message.textContent='Preparing your secure checkout. Please wait.';
-  try{
-   const response=await fetch('/api/paystack/initialize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,name,phone,address,currency:checkoutCurrency,items:cart.map(item=>({sku:item.sku,variant:item.variant,quantity:item.qty}))})});
-   const result=await response.json();
-   if(!response.ok||!result.authorization_url)throw new Error(result.message||'Could not start payment. Please try again.');
-   window.location.assign(result.authorization_url);
-  }catch(error){message.textContent=error.message||'Payment could not be started. You can still send your cart by WhatsApp.';button.disabled=false;button.textContent='PAY SECURELY WITH PAYSTACK';}
+  if(!name||!phone||!address){alert('Please complete your name, phone and delivery address.');return null;}
+  return {name,phone,email,address};
+ };
+ const orderMessage=(details,paid)=>{
+  const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+  const lines=cart.map(item=>item.product+' — '+item.variant+' — '+item.qty+' × '+money(item.price)+' = '+money(item.price*item.qty)).join('\\n');
+  return 'Hello AUREVA FASHION! '+(paid?'I have made a bank transfer and will attach my payment receipt.':'I would like to place an order and confirm payment details.')+'\\n\\nORDER ITEMS\\n'+lines+'\\n\\nNaira subtotal: ₦'+total.toLocaleString('en-NG')+'\\n\\nBANK TRANSFER DETAILS\\nBank: UBA\\nAccount name: Omoyajowo Sunday Olamide\\nAccount number: 2392123091\\n\\nCUSTOMER DETAILS\\nName: '+details.name+'\\nPhone: '+details.phone+'\\nEmail: '+(details.email||'Not provided')+'\\nDelivery address: '+details.address+'\\n\\nPlease confirm availability and delivery fee. '+(paid?'I will attach my transfer receipt here.':'Please confirm the final amount before I transfer.');
+ };
+ document.getElementById('copyBankAccount').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('2392123091');document.getElementById('copyBankAccount').textContent='ACCOUNT NUMBER COPIED';}
+  catch(e){alert('Account number: 2392123091');}
+ });
+ document.getElementById('bankTransferWhatsApp').addEventListener('click',()=>{
+  if(!cart.length){alert('Your cart is empty. Add products first.');return;}
+  const details=customerDetails();if(!details)return;
+  window.open('https://wa.me/2347081243959?text='+encodeURIComponent(orderMessage(details,true)),'_blank');
  });
  document.getElementById('cartWhatsApp').addEventListener('click',()=>{
   if(!cart.length){alert('Your cart is empty. Add at least one product first.');return;}
-  const name=document.getElementById('cartCustomerName').value.trim();
-  const phone=document.getElementById('cartCustomerPhone').value.trim();
-  const email=document.getElementById('cartEmail').value.trim();
-  const address=document.getElementById('cartDelivery').value.trim();
-  if(!name||!phone||!email||!address){alert('Please complete your name, phone, email and delivery address.');return;}
-  const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
-  const lines=cart.map(item=>item.product+' — '+item.variant+' — '+item.qty+' × '+money(item.price)+' = '+money(item.price*item.qty)).join('\n');
-  const msg='Hello AUREVA FASHION! I am ready to place this order.\n\nORDER ITEMS\n'+lines+'\n\nSubtotal: '+money(total)+'\nCurrency selected: '+checkoutCurrency+'\n\nCUSTOMER DETAILS\nName: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nDelivery address: '+address+'\n\nPlease confirm stock, delivery fee and final payment instructions.';
-  window.open('https://wa.me/2347081243959?text='+encodeURIComponent(msg),'_blank');
+  const details=customerDetails();if(!details)return;
+  window.open('https://wa.me/2347081243959?text='+encodeURIComponent(orderMessage(details,false)),'_blank');
  });
  render();
 })();
