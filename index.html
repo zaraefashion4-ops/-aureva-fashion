@@ -86,12 +86,16 @@ header .logo{display:none!important}
 .hero-brand-mark .brand-crown{font-size:25px;line-height:23px}
 .hero-brand-mark .brand-a{font-size:40px;line-height:40px}
 @media(max-width:760px){header{gap:12px}.brand-lockup{margin:0 auto}.brand-emblem{width:39px;height:43px}.brand-name{font-size:18px;letter-spacing:3px}nav{order:3;width:100%}}
+
+.brand-real-logo{display:block;width:64px;height:64px;object-fit:contain;flex:0 0 64px}
+.brand-lockup{gap:12px}
+@media(max-width:720px){.brand-real-logo{width:54px;height:54px;flex-basis:54px}}
 </style>
 </head>
 <body>
 <header>
   <a class="brand-lockup" href="index.html" aria-label="AUREVA FASHION home">
-    <span class="brand-emblem" aria-hidden="true"><span class="brand-crown">♛</span><span class="brand-a">A</span></span>
+    <img class="brand-real-logo" src="aureva-logo.jpg" alt="AUREVA FASHION crowned gold logo" />
     <span class="brand-name">AUREVA<span>FASHION</span></span>
   </a>
   <nav>
