@@ -203,9 +203,16 @@ select,.cart-panel input{border:1px solid #555;border-radius:2px;min-height:46px
 @media(max-width:850px){.women-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.women-grid{grid-template-columns:1fr}.women-item{min-height:120px;padding:22px}}
 .site-nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.5vw,22px);flex-wrap:wrap}.site-nav a{color:#eee;text-decoration:none;font-size:10px;letter-spacing:1.1px;white-space:nowrap;padding:9px 0;border-bottom:1px solid transparent}.site-nav a:hover,.site-nav a[aria-current=page]{color:#d6b875;border-color:#d6b875}@media(max-width:760px){.site-nav{width:100%;gap:5px 14px}.site-nav a{font-size:9px}}
+
+/* Quiet accessibility and keyboard-use improvements; existing visual theme retained */
+.a11y-skip-link{position:fixed;left:14px;top:10px;z-index:9999;transform:translateY(-160%);padding:11px 16px;background:#d6b875;color:#080808;border:2px solid #080808;border-radius:4px;font-weight:700;text-decoration:none}
+.a11y-skip-link:focus{transform:translateY(0);outline:3px solid #fff;outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #d6b875!important;outline-offset:3px!important}
+main{scroll-margin-top:105px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body><a class="a11y-skip-link" href="#main-content">Skip to main content</a>
 <header>
 <a class="brand-lockup" href="index.html" aria-label="AUREVA FASHION home">
 <img class="brand-real-logo" src="aureva-logo.jpg" alt="AUREVA FASHION crowned gold logo" />
@@ -236,7 +243,7 @@ select,.cart-panel input{border:1px solid #555;border-radius:2px;min-height:46px
  <button class="cart-add" id="cartWhatsApp" type="button" style="background:#171717;color:#fff">ORDER VIA WHATSAPP (PAYMENT LATER)</button>
 </aside>
 
-<main>
+<main id="main-content">
 <div class="intro"><div class="tagline">THE ART OF MODERN MENSWEAR</div><h1>THE AUREVA COLLECTION</h1><p>Modern men's clothing and fashion accessories, shaped by confidence, refined details and timeless design.</p></div>
 <div class="status"><strong>ORDERS ARE NOW OPEN</strong><br>Send your order request directly to AUREVA on WhatsApp. We will confirm availability, production details and delivery before payment.</div>
 <section id="signature">
