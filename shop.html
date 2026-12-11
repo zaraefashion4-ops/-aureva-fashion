@@ -145,6 +145,53 @@ header .logo{display:none!important}
 .brand-real-logo{display:block;width:64px;height:64px;object-fit:contain;flex:0 0 64px}
 .brand-lockup{gap:12px}
 @media(max-width:720px){.brand-real-logo{width:54px;height:54px;flex-basis:54px}}
+
+/* AUREVA premium shop refinement — presentation only */
+:root{--aureva-gold:#d6b875;--aureva-line:rgba(214,184,117,.24)}
+html{scroll-padding-top:110px}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:.012em}
+header{min-height:88px;padding:12px clamp(14px,4vw,58px);gap:18px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.brand-real-logo{filter:drop-shadow(0 3px 10px rgba(214,184,117,.12))}
+.brand-name{letter-spacing:3px}
+nav{gap:clamp(8px,1.25vw,18px)}
+nav a{margin:0;font-size:9px;letter-spacing:1.2px;white-space:nowrap}
+nav a:hover{color:var(--aureva-gold)!important}
+.contact-link{border-color:var(--aureva-line);border-radius:2px;color:var(--aureva-gold)!important;font-size:10px;letter-spacing:1px;padding:10px 13px}
+main{max-width:1240px;padding:clamp(48px,7vw,82px) clamp(18px,5vw,66px) 90px}
+.intro{margin:0 auto 30px}
+.intro h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,7vw,74px);letter-spacing:clamp(1px,.5vw,5px);line-height:1.12}
+.intro p{max-width:660px;margin:16px auto 0;line-height:1.9}
+.status{max-width:900px;margin:34px auto 60px;padding:20px 24px;border:1px solid var(--aureva-line);background:linear-gradient(110deg,#17140e,#141414);line-height:1.8}
+.status strong{color:var(--aureva-gold)!important;letter-spacing:2.4px}
+.section-title{color:var(--aureva-gold)!important;font-family:Georgia,serif;font-weight:400;font-size:clamp(23px,3vw,31px);letter-spacing:3px}
+.section-sub{max-width:700px;margin:10px auto 30px;line-height:1.8}
+.product{border:1px solid var(--aureva-line);border-radius:4px;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.3);background:#151515}
+.product-info{padding:clamp(24px,4vw,44px)}
+.eyebrow{color:var(--aureva-gold)!important;letter-spacing:2.5px}
+.product-info h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(25px,3vw,34px);line-height:1.25}
+.description,.price-note,.moq{line-height:1.8}
+.price{color:var(--aureva-gold)!important;font-size:clamp(27px,3vw,34px)}
+.field label{letter-spacing:1.5px}
+select,.cart-panel input{border:1px solid #555;border-radius:2px;min-height:46px}
+.swatch{transition:transform .18s,outline .18s}
+.swatch:hover{transform:scale(1.08)}
+.coming,.cart-add{border-radius:2px;min-height:50px;letter-spacing:1.7px;font-weight:700}
+.card,.other-item{border-radius:3px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover,.other-item:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,0,0,.24)}
+.info h3,.other-item h3{color:var(--aureva-gold)!important}
+.other-products{border-top:1px solid var(--aureva-line)}
+.other-note{border-color:var(--aureva-line);line-height:1.8}
+.contact-strip{border:1px solid var(--aureva-line);border-radius:3px;padding:24px}
+.contact-strip a{color:var(--aureva-gold)!important}
+.footnote{line-height:1.9}
+.cart-launch{background:var(--aureva-gold);color:#080808;border-radius:2px;box-shadow:0 10px 32px rgba(0,0,0,.45);letter-spacing:1.5px}
+.cart-panel{border-left:1px solid var(--aureva-line);box-shadow:-18px 0 55px rgba(0,0,0,.5)}
+.cart-head{border-color:var(--aureva-line)}
+.cart-head h2{color:var(--aureva-gold)}
+.cart-total{border-top:1px solid var(--aureva-line);padding-top:16px}
+@media(max-width:900px){header{flex-wrap:wrap;justify-content:center;padding:12px 16px}header nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}header .contact-link{margin:0 auto}}
+@media(max-width:720px){header{gap:10px}.brand-real-logo{width:48px;height:48px;flex-basis:48px}.brand-name{font-size:17px;letter-spacing:2px}nav{gap:9px 14px}nav a{font-size:9px}main{padding:48px 17px 72px}.product{grid-template-columns:1fr;margin-bottom:42px}.product-art{min-height:330px}.product-info{padding:23px}.grid{gap:14px}.other-grid{gap:12px}.cart-launch{right:14px;bottom:14px}}
+
 </style>
 </head>
 <body>
