@@ -222,6 +222,23 @@ header{box-shadow:0 8px 26px rgba(0,0,0,.16);backdrop-filter:blur(12px)}
 button,.cta,.action,.coming,.contact-link{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.58}img{max-width:100%}footer{line-height:1.9}
 @media(hover:hover){.cta:hover,.action:hover,.coming:hover{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Added customer-help sections — additive only */
+.customer-help{margin:78px auto 0;padding-top:52px;border-top:1px solid var(--aureva-line);max-width:1000px}
+.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.help-card{padding:22px;border:1px solid var(--aureva-line);background:linear-gradient(145deg,#191919,#101010);border-radius:3px}
+.help-card h3{font:400 19px Georgia,serif;color:var(--aureva-gold);letter-spacing:1.4px;margin-bottom:9px}
+.help-card p,.help-card li{color:var(--muted);font-size:13px;line-height:1.85}
+.help-card ul{padding-left:18px}
+.help-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+.help-table th,.help-table td{padding:10px 9px;border-bottom:1px solid #383838;text-align:left}
+.help-table th{color:#fff;font-weight:600}
+.help-table td{color:var(--muted)}
+.help-cta{display:inline-block;margin-top:13px;color:var(--aureva-gold);text-decoration:none;border-bottom:1px solid var(--aureva-gold);font-size:12px;letter-spacing:1px}
+.featured-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.featured-pills span{border:1px solid #444;padding:8px 11px;color:#ddd;font-size:11px;letter-spacing:1px}
+@media(max-width:650px){.help-grid{grid-template-columns:1fr}.help-card{padding:19px}.help-table th,.help-table td{padding:9px 6px}}
+
 </style>
 </head>
 <body><a class="a11y-skip-link" href="#main-content">Skip to main content</a>
@@ -413,6 +430,54 @@ button,.cta,.action,.coming,.contact-link{cursor:pointer}button:disabled{cursor:
 </div>
 <p class="other-note">Product pictures, available sizes, colour options and prices will be added to this section in a later update.</p>
 </section>
+
+<section class="customer-help" id="aureva-size-guide">
+<h2 class="section-title">SIZE GUIDE</h2>
+<p class="section-sub">A simple guide to help you choose your fit before ordering.</p>
+<div class="help-grid">
+<article class="help-card">
+<h3>Available sizes</h3>
+<p>Sizes currently shown on selected AUREVA products:</p>
+<table class="help-table"><thead><tr><th>Size</th><th>Fit guidance</th></tr></thead><tbody>
+<tr><td>S</td><td>Small</td></tr><tr><td>M</td><td>Medium</td></tr><tr><td>L</td><td>Large</td></tr><tr><td>XL</td><td>Extra Large</td></tr><tr><td>XXL</td><td>Double Extra Large</td></tr>
+</tbody></table>
+<p style="margin-top:12px">For the best fit, compare the measurements of a garment you already own with the item you want. Exact garment measurements can be confirmed with our team before ordering.</p>
+<a class="help-cta" href="https://wa.me/2347081243959" target="_blank" rel="noopener">ASK ABOUT YOUR SIZE</a>
+</article>
+<article class="help-card">
+<h3>Before you order</h3>
+<ul><li>Choose the size shown on the product listing.</li><li>Check the product photo and description carefully.</li><li>Ask us to confirm fit, fabric or other product details if anything is unclear.</li><li>Do not complete payment until product availability and the final order amount are confirmed.</li></ul>
+<a class="help-cta" href="https://wa.me/2347081243959" target="_blank" rel="noopener">CHAT WITH AUREVA</a>
+</article>
+</div>
+</section>
+
+<section class="customer-help" id="aureva-delivery">
+<h2 class="section-title">DELIVERY INFORMATION</h2>
+<p class="section-sub">Clear delivery details before you pay.</p>
+<div class="help-grid">
+<article class="help-card"><h3>Delivery arrangements</h3><p>Delivery availability, delivery fee and estimated arrival time depend on your location and will be confirmed with you on WhatsApp before payment.</p></article>
+<article class="help-card"><h3>Order confirmation</h3><p>Send your selected items and delivery address through checkout. Our team will confirm availability, the total amount and delivery arrangements before you make payment.</p></article>
+<article class="help-card"><h3>Need help?</h3><p>Contact AUREVA if you need an update or have a question about your order.</p><a class="help-cta" href="https://wa.me/2347081243959" target="_blank" rel="noopener">CONTACT CUSTOMER SUPPORT</a></article>
+<article class="help-card"><h3>Returns and exchanges</h3><p>Please contact us before sending any item back. Our team will discuss the issue and confirm the appropriate next step with you.</p></article>
+</div>
+</section>
+
+<section class="customer-help" id="aureva-product-care">
+<h2 class="section-title">PRODUCT DETAILS & CARE</h2>
+<p class="section-sub">A little more information to help you shop confidently.</p>
+<div class="help-grid">
+<article class="help-card"><h3>Product information</h3><p>Each product listing shows its available options and current displayed price. For exact fabric composition, garment measurements or additional details not listed, please ask us to confirm before ordering.</p></article>
+<article class="help-card"><h3>Garment care</h3><p>Always follow the care label supplied with your garment. If a product arrives without care instructions, contact AUREVA before using a cleaning method you are unsure about.</p></article>
+</div>
+</section>
+
+<section class="customer-help" id="aureva-featured">
+<h2 class="section-title">FEATURED AT AUREVA</h2>
+<p class="section-sub">Explore selected pieces currently listed in the AUREVA collection.</p>
+<div class="featured-pills"><span>FIVE AUREVA SHIRT DESIGNS</span><span>SIGNATURE OVERSIZED TEE</span><span>SIGNATURE JOGGERS</span><span>WHITE & GOLD JOGGERS</span></div>
+</section>
+
 <div class="contact-strip"><p>CONTACT AUREVA FASHION · WHATSAPP ORDERS & ENQUIRIES</p><a href="https://wa.me/2347081243959" target="_blank" rel="noopener">+234 708 124 3959</a></div>\n<p class="footnote">AUREVA FASHION is now available. For product enquiries and orders, contact <a href="mailto:zaraefashion4@gmail.com">zaraefashion4@gmail.com</a>.</p>
 </main>
 <footer>© 2026 <span>AUREVA FASHION</span>. All Rights Reserved.</footer>
