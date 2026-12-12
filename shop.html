@@ -308,6 +308,21 @@ button,.cta,.action,.coming,.contact-link{cursor:pointer}button:disabled{cursor:
 <button class="cart-add" id="addJoggerToCart" type="button">ADD TO CART</button>
 <button class="coming" id="joggerOrderButton" type="button" style="width:100%;background:var(--gold);color:#101010;font-weight:bold;cursor:pointer">ADD TO CART ABOVE</button>
 <p class="moq">Planned manufacturing MOQ: 6 pieces. Requests are confirmed individually. No online payment is taken on this page.</p></div></article></section>
+<section id="white-gold-joggers">
+<h2 class="section-title">AUREVA WHITE &amp; GOLD JOGGERS</h2>
+<p class="section-sub">A separate white-and-gold design, alongside the original AUREVA Signature Joggers.</p>
+<article class="product">
+<div class="product-art jogger-art"><img src="F49296FB-7EB7-4BD4-8FC6-70AF9676C2B9(1).jpeg" alt="AUREVA white joggers with gold crown logo and vertical AUREVA lettering" style="display:block;width:100%;max-width:440px;max-height:540px;object-fit:contain"></div>
+<div class="product-info">
+<div class="eyebrow">AUREVA ESSENTIALS · NEW DESIGN</div>
+<h2>AUREVA White &amp; Gold Joggers</h2>
+<p class="description">White joggers finished with gold AUREVA branding, a crowned mark on the upper thigh and vertical AUREVA lettering down the lower leg.</p>
+<div class="price">₦27,000</div>
+<div class="field"><label for="whiteGoldJoggerSize">SIZE</label><select id="whiteGoldJoggerSize"><option>S</option><option>M</option><option selected>L</option><option>XL</option><option>XXL</option></select></div>
+<div class="field"><label for="whiteGoldJoggerQuantity">QUANTITY</label><select id="whiteGoldJoggerQuantity"><option value="1">1 piece</option><option value="2">2 pieces</option><option value="3">3 pieces</option><option value="4">4 pieces</option><option value="5">5 pieces</option><option value="6">6 pieces</option></select></div>
+<button class="cart-add" id="addWhiteGoldJoggerToCart" type="button">ADD TO CART</button>
+<p class="moq">Separate product listing. The original AUREVA Signature Joggers remain unchanged.</p>
+</div></article></section>
 <section id="collections"><h2 class="section-title">MORE FROM AUREVA</h2><p class="section-sub">More men's clothing and accessories are being developed.</p>
 <div class="grid">
 <article class="card"><div class="visual">MEN'S SHIRTS</div><div class="info"><h3>MEN'S SHIRTS</h3><p>Modern shirt designs, including our signature short-sleeve direction.</p></div></article>
@@ -379,6 +394,10 @@ document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('cl
   const qty=Number(document.getElementById('quantity').value);
   add('AUREVA Signature Oversized Tee',fabric.options[fabric.selectedIndex].text+' · '+selectedColor+' · Size '+document.getElementById('size').value,Number(fabric.value),qty,Number(fabric.value)===30000?'tee300':'tee250');
  });
+ document.getElementById('addWhiteGoldJoggerToCart').addEventListener('click',()=>{
+  const qty=Number(document.getElementById('whiteGoldJoggerQuantity').value||1);
+  add('AUREVA White & Gold Joggers','White & Gold · Size '+document.getElementById('whiteGoldJoggerSize').value,27000,qty,'whitegold-joggers');
+ });
  document.getElementById('addJoggerToCart').addEventListener('click',()=>{
   const qty=Number(document.getElementById('joggerQuantity').value||1);
   add('AUREVA Signature Joggers',joggerSelectedColor+' · Size '+document.getElementById('joggerSize').value,27000,qty,'joggers');
@@ -410,7 +429,7 @@ document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('cl
  const orderMessage=(details,paid)=>{
   const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
   const productPage='https://aureva-preview.aurevafashion.workers.dev/shop';
-  const lines=cart.map(item=>{const imagePage=item.sku==='joggers'?productPage+'#joggers':productPage+'#signature';return item.product+' — '+item.variant+' — '+item.qty+' × '+money(item.price)+' = '+money(item.price*item.qty)+'\\nProduct photo: '+imagePage;}).join('\\n\\n');
+  const lines=cart.map(item=>{const imagePage=item.sku==='whitegold-joggers'?productPage+'#white-gold-joggers':(item.sku==='joggers'?productPage+'#joggers':productPage+'#signature');return item.product+' — '+item.variant+' — '+item.qty+' × '+money(item.price)+' = '+money(item.price*item.qty)+'\\nProduct photo: '+imagePage;}).join('\\n\\n');
   return 'Hello AUREVA FASHION! '+(paid?'I have made a bank transfer and will attach my payment receipt.':'I would like to place an order and confirm payment details.')+'\\n\\nORDER ITEMS\\n'+lines+'\\n\\nNaira subtotal: ₦'+total.toLocaleString('en-NG')+'\\n\\nBANK TRANSFER DETAILS\\nBank: UBA\\nAccount name: Omoyajowo Sunday Olamide\\nAccount number: 2392123091\\n\\nCUSTOMER DETAILS\\nName: '+details.name+'\\nPhone: '+details.phone+'\\nEmail: '+(details.email||'Not provided')+'\\nDelivery address: '+details.address+'\\n\\nPlease confirm availability and delivery fee. '+(paid?'I will attach my transfer receipt here.':'Please confirm the final amount before I transfer.');
  };
  document.getElementById('copyBankAccount').addEventListener('click',async()=>{
