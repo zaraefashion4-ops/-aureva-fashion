@@ -4,7 +4,7 @@
 - **Price:** ₦27,000
 - **Sizes:** S, M, L, XL, XXL
 - **Collection:** Men's joggers
-- **Product image:** The white-and-gold joggers photo supplied in the conversation. The image still needs to be added to the site's assets before this draft can become a complete visual product listing.
+- **Product image:** `F49296FB-7EB7-4BD4-8FC6-70AF9676C2B9(1).jpeg` (uploaded to the repository root).
 - **Listing behavior when published:** Use the existing joggers product pattern, including size selection, quantity selection, Add to Cart, and checkout integration.
 - **Important:** This is a separate product. Keep the existing AUREVA joggers listing, its image, price, and behavior unchanged.
 
@@ -14,7 +14,7 @@ White joggers with gold AUREVA branding, including the crowned AUREVA mark on th
 
 ## Publish checklist
 
-- [ ] Add the supplied product photo to the site's image assets.
+- [x] Upload the supplied product photo to the repository.
 - [ ] Add this as a separate product listing in the shop.
 - [ ] Confirm sizes S, M, L, XL, XXL.
 - [ ] Confirm quantity selection and Add to Cart work.
