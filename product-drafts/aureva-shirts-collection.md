@@ -4,8 +4,8 @@
 **Collection:** AUREVA Shirts
 **Price:** ₦45,000 each
 **Products:** Five separate shirt listings
-**Color selection:** None. Each listing is sold only in the exact color/design shown in its own uploaded photo.
-**Customer selections:** Size and quantity only.
+**Color selection:** Add a color selector to each listing. Show only colors actually available for that shirt; the uploaded photo is the default/reference color. Do not invent color options.
+**Customer selections:** Color, size, and quantity.
 **Images:** One unique uploaded photo per shirt.
 
 ## Product slots
@@ -18,9 +18,9 @@
 
 ## Build requirements
 
-- Add all five as separate products, each with its own image, size selector, quantity selector, and Add to Cart action.
+- Add all five as separate products, each with its own image, color selector, size selector, quantity selector, and Add to Cart action.
 - Price each at ₦45,000.
-- Do not show a color picker or color variants.
+- Show a color picker for each shirt. Color options must reflect the real available variants for that specific shirt; do not reuse a color option across shirts unless it is genuinely available for both.
 - Use the existing AUREVA shop styling and existing cart/checkout flow.
 - Do not replace, remove, rename, or alter any existing products, prices, checkout details, or site sections.
 - Keep these products unpublished until the five photos have been uploaded and confirmed.
