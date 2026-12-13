@@ -1,4 +1,4 @@
-const CATALOG={tee250:{name:"AUREVA Signature Oversized Tee (250 GSM)",price:27000},tee300:{name:"AUREVA Signature Oversized Tee (300 GSM)",price:30000},joggers:{name:"AUREVA Signature Joggers",price:27000}};
+const CATALOG={tee250:{name:"AUREVA Signature Oversized Tee (250 GSM)",price:27000},tee300:{name:"AUREVA Signature Oversized Tee (300 GSM)",price:30000},joggers:{name:"AUREVA Signature Joggers",price:27000},"signature-shorts":{name:"AUREVA Signature Shorts",price:25000}};
 const FX_RATE=1400;
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
