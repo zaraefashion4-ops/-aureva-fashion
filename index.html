@@ -1,56 +1,202 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11110f"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/aureva-192.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AUREVA"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/icons/aureva-192.svg">
-<title>AUREVA FASHION — Modern Menswear</title>
-<meta name="description" content="AUREVA FASHION — original men's clothing and accessories. Explore AUREVA FASHION collections and product details. Contact us for enquiries and availability.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>AUREVA FASHION | Official Website</title>
+<meta name="description" content="AUREVA FASHION — Premium modern menswear, timeless style and refined details. Explore the online collection. Based in Ilorin, Nigeria.">
 <style>
-:root{--black:#11110f;--ink:#24231f;--cream:#f3f0e8;--sand:#e6dfd2;--gold:#b99a62;--muted:#77736b;--line:rgba(25,24,21,.15);--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--black);font-family:var(--sans)}a{color:inherit;text-decoration:none}button{font:inherit}.announcement{background:var(--black);color:#e8e1d3;text-align:center;padding:11px 14px;font-size:9px;letter-spacing:.22em;text-transform:uppercase}.nav{height:82px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10;background:var(--cream)}.brand-lockup{display:flex;align-items:center;gap:11px;color:var(--gold)}.brand-mark{width:43px;height:49px;flex:none;filter:drop-shadow(0 2px 5px #0002)}.brand-type{font:600 22px var(--serif);letter-spacing:.15em;line-height:1}.brand-type small{display:block;text-align:center;font:600 8px var(--sans);letter-spacing:.48em;margin-top:6px;color:var(--muted)}.links{display:flex;gap:32px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}.links a:hover{color:#987947}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 21px;background:var(--gold);color:#171613;border:1px solid var(--gold);font-size:9px;letter-spacing:.17em;text-transform:uppercase;transition:.2s}.nav-cta:hover,.btn:hover{background:#d0b47f}.menu{display:none;background:none;border:0;font-size:24px}.hero{min-height:650px;background:var(--black);color:var(--cream);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}.hero-copy{padding:100px 7vw;display:flex;flex-direction:column;justify-content:center}.eyebrow,.kicker{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}h1{font:500 clamp(58px,8vw,108px)/.96 var(--serif);letter-spacing:-.05em;margin:27px 0}.hero-copy p{max-width:430px;color:#c4bfb4;font-size:13px;line-height:1.95}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn.outline{background:transparent;color:var(--cream);border-color:#77736b}.hero-visual{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 44%,#514a3e 0,#292823 38%,#171715 75%)}.frame{width:min(67%,420px);height:78%;min-height:420px;border:1px solid rgba(185,154,98,.55);display:flex;align-items:center;justify-content:center;position:relative}.frame:before,.frame:after{content:"";position:absolute;inset:14px;border:1px solid rgba(185,154,98,.22)}.frame:after{inset:27px}.hero-emblem{width:min(78%,330px);height:auto;color:var(--gold);filter:drop-shadow(0 12px 24px #0008)}.vertical-note{position:absolute;right:5%;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font-size:8px;letter-spacing:.25em;color:#c6b48f;text-transform:uppercase}.hero-caption{position:absolute;bottom:32px;left:0;right:0;text-align:center;color:#c6b48f;font-size:8px;letter-spacing:.24em;text-transform:uppercase}.ticker{padding:16px;text-align:center;background:var(--gold);font-size:9px;letter-spacing:.24em;text-transform:uppercase}.section{padding:94px 7vw}.section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:38px}.section h2,.story h2,.contact h2{font:500 clamp(38px,5vw,62px)/1.08 var(--serif);letter-spacing:-.04em;margin:12px 0 0}.section-head p{max-width:350px;color:var(--muted);font-size:12px;line-height:1.9}.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.category{height:300px;position:relative;overflow:hidden;padding:22px;background:#dcd4c6;display:flex;align-items:end;transition:transform .25s}.category:hover{transform:translateY(-5px)}.category:nth-child(2){background:#cfc5b5}.category:nth-child(3){background:#c5bdae}.category:nth-child(4){background:#e1d9ca}.category:before{content:"";position:absolute;width:66%;height:72%;left:17%;top:8%;border:1px solid rgba(35,32,27,.24);transform:rotate(7deg)}.category:after{content:attr(data-mark);position:absolute;top:25px;left:0;right:0;text-align:center;font:500 92px var(--serif);color:rgba(30,28,24,.25)}.category span{position:relative;z-index:1;font:500 24px var(--serif)}.category small{display:block;font:9px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-top:8px}.story{background:#e7e1d5;display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}.story-art{min-height:390px;background:var(--black);display:flex;align-items:center;justify-content:center;color:var(--gold);font:500 175px var(--serif);position:relative}.story-art:before{content:"";position:absolute;inset:20px;border:1px solid rgba(185,154,98,.4)}.story-art:after{content:"AUREVA / ORIGINALS";position:absolute;bottom:28px;font:8px var(--sans);letter-spacing:.27em}.story-copy p{color:#68645d;font-size:13px;line-height:2}.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:38px}.values article{padding:27px 22px;border-right:1px solid var(--line)}.values article:last-child{border:0}.values b{display:block;font:500 21px var(--serif);margin-bottom:9px}.values span{font-size:11px;line-height:1.8;color:var(--muted)}.contact{background:var(--black);color:var(--cream);text-align:center;padding:88px 20px}.contact h2{margin:14px 0}.contact p{color:#bcb7ac;font-size:12px;line-height:1.9}.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}.contact-actions a{min-width:155px}.contact-actions .secondary{border:1px solid #716b60;color:var(--cream);padding:15px 20px;font-size:9px;letter-spacing:.16em;text-transform:uppercase}.contact-actions .secondary:hover{border-color:var(--gold);color:var(--gold)}footer{background:#0b0b0a;color:#e9e3d7;padding:36px 7vw;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:25px;font-size:10px;letter-spacing:.1em}footer .muted{display:block;color:#999287;letter-spacing:0;line-height:1.9;margin-top:9px}footer a:hover{color:var(--gold)}.float-wa{position:fixed;right:22px;bottom:22px;z-index:20;background:#20251f;color:#fff;border:1px solid #a58b5b;padding:14px 18px;border-radius:40px;font-size:10px;letter-spacing:.1em;box-shadow:0 8px 28px #0003}
-@media(max-width:800px){.categories{grid-template-columns:repeat(2,1fr)}.nav{height:70px;padding:0 5vw}.links,.nav-cta{display:none}.menu{display:block;color:var(--black)}.links.open{display:flex;position:absolute;top:70px;left:0;right:0;padding:24px 6vw;background:var(--cream);flex-direction:column;gap:22px;border-bottom:1px solid var(--line)}.hero{grid-template-columns:1fr}.hero-copy{padding:75px 7vw 50px}.hero-visual{min-height:430px}.frame{min-height:340px;height:80%;width:55%}.hero-emblem{width:min(78%,330px);height:auto;color:var(--gold);filter:drop-shadow(0 12px 24px #0008)}.section{padding:70px 6vw}.section-head{display:block}.categories{grid-template-columns:repeat(2,1fr)}.category{height:235px}.story{grid-template-columns:1fr;gap:35px}.story-art{min-height:300px;font-size:145px}.values{grid-template-columns:1fr}.values article{border-right:0;border-bottom:1px solid var(--line);padding:22px 4px}.values article:last-child{border:0}footer{grid-template-columns:1fr 1fr;padding:30px 6vw}}
-@media(max-width:480px){.categories{gap:9px}.category{height:205px;padding:14px}.category span{font-size:20px}.category:after{font-size:70px}.hero-visual{min-height:370px}.frame{min-height:300px}.hero-emblem{width:min(78%,330px);height:auto;color:var(--gold);filter:drop-shadow(0 12px 24px #0008)}footer{grid-template-columns:1fr}.float-wa{right:12px;bottom:12px;padding:12px 15px}}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:#101010;color:#f5f0e6;font-family:Arial,sans-serif;line-height:1.7}:root{--gold:#d6b875;--cream:#f5f0e6;--muted:#bcb8ae}
+header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;position:sticky;top:0;background:#101010;z-index:10}
+.logo{color:var(--gold);font-size:25px;letter-spacing:5px;font-weight:bold}
+nav a{color:var(--cream);text-decoration:none;margin-left:22px;font-size:13px;letter-spacing:1px}nav a:hover{color:var(--gold)}
+.hero{min-height:85vh;padding:110px 7%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.tagline{color:var(--gold);letter-spacing:6px;font-size:13px;margin-bottom:30px}.hero h1{font-size:clamp(48px,11vw,90px);letter-spacing:12px;margin-bottom:25px}
+.hero p{max-width:680px;color:var(--muted);font-size:19px;margin-bottom:45px}
+.cta{display:inline-block;border:2px solid var(--gold);color:var(--gold);padding:15px 48px;letter-spacing:5px;text-decoration:none;transition:.3s}.cta:hover{background:var(--gold);color:#101010}
+section{padding:90px 8%;text-align:center;border-top:1px solid #292929}.section-title{color:var(--gold);letter-spacing:5px;font-size:27px;margin-bottom:30px}.section-text{max-width:750px;margin:auto;color:var(--muted);font-size:17px}
+.vision{background:#171717}.vision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:45px}.vision-card{border:1px solid #444;padding:30px 20px}.vision-card h3{color:var(--gold);margin-bottom:12px;letter-spacing:2px}.vision-card p{color:var(--muted);font-size:14px}
+.store{background:#111}.store h2{font-size:30px;letter-spacing:5px;margin-bottom:20px}.store p{color:var(--muted);max-width:700px;margin:0 auto 18px}.store .boutique-note{color:var(--gold);letter-spacing:2px;font-size:13px;margin-top:24px}
+.contact a{color:var(--gold);text-decoration:none}.contact a:hover{text-decoration:underline}
+footer{text-align:center;padding:35px 15px;border-top:1px solid #333;color:#888;font-size:13px}footer span{color:var(--gold)}
+@media(max-width:650px){header{padding:20px 5%;flex-wrap:wrap;gap:12px}.logo{font-size:20px;letter-spacing:3px}nav a{margin-left:10px;font-size:11px}.hero{min-height:75vh;padding:80px 6%}.hero h1{letter-spacing:5px}.hero p{font-size:16px}.vision-grid{grid-template-columns:1fr}section{padding:70px 7%}}
 
-/* AUREVA visual refinement — sharper contrast, richer gold, cleaner surfaces */
-:root{--black:#08090b;--ink:#17191d;--cream:#faf7f0;--sand:#e9e0d0;--gold:#d4ad62;--muted:#66645f;--line:rgba(20,20,18,.17)}
-body{background:var(--cream);color:#101114}::selection{background:#d4ad62;color:#08090b}
-.announcement{background:linear-gradient(90deg,#08090b,#202126 50%,#08090b);color:#f7e8c8;border-bottom:1px solid rgba(212,173,98,.45)}
-.nav{background:rgba(250,247,240,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(160,124,62,.28)}
-.brand-lockup{color:#a77d36}.brand-type{color:#111216}.brand-type small{color:#77716a}
-.nav-cta,.btn{background:linear-gradient(135deg,#e7c985,#bd9147);border-color:#c69d55;color:#111216;font-weight:700;box-shadow:0 7px 20px rgba(133,95,34,.14)}
-.nav-cta:hover,.btn:hover{background:linear-gradient(135deg,#f0d99f,#d0a45b);transform:translateY(-2px);box-shadow:0 10px 24px rgba(133,95,34,.22)}
-.hero{background:radial-gradient(ellipse at 75% 35%,#272a30 0,#111318 42%,#08090b 78%)}
-.hero-copy{position:relative}.hero-copy:before{content:"";position:absolute;left:7vw;top:12%;width:46px;height:1px;background:#d4ad62}
-.eyebrow,.kicker{color:#dfbd79}.hero-copy h1{color:#fffaf0;text-shadow:0 8px 35px #0007}.hero-copy p{color:#d0ccc4}
-.hero-visual{background:radial-gradient(ellipse at 50% 44%,#6c5836 0,#34302a 26%,#17191d 64%,#090a0c 100%)}
-.frame{border:1px solid rgba(226,190,116,.85);box-shadow:inset 0 0 50px #d4ad6212,0 0 45px #0005}.frame:before,.frame:after{border-color:rgba(226,190,116,.35)}.hero-emblem{width:min(78%,330px);height:auto;color:var(--gold);filter:drop-shadow(0 12px 24px #0008)}
-.vertical-note,.hero-caption{color:#f0d9a6}.ticker{background:linear-gradient(90deg,#bd9147,#f0d99f 48%,#bd9147);color:#15130f;font-weight:700}
-.section{background:var(--cream)}.section-head p{color:#5e5c57}.category{background:linear-gradient(145deg,#eee7da,#d6cbb8);border:1px solid rgba(125,99,57,.25);box-shadow:0 10px 28px #1b17100a}.category:nth-child(2){background:linear-gradient(145deg,#e7dece,#c9bda9)}.category:nth-child(3){background:linear-gradient(145deg,#e9e4d9,#c6bdad)}.category:nth-child(4){background:linear-gradient(145deg,#f2eadb,#d5c7af)}.category:nth-child(5){background:linear-gradient(145deg,#d9d7d0,#aaa99f)}.category:before{border-color:rgba(135,101,47,.42)}.category:after{color:rgba(118,84,35,.3)}.category span{color:#111216;text-shadow:0 1px #fff8}
-.story{background:linear-gradient(115deg,#eee8dc,#e1d8c8)}.story-art{background:radial-gradient(circle at 50% 45%,#292c31,#08090b 75%);box-shadow:0 18px 45px #17130d24}.story-art:before{border-color:rgba(226,190,116,.65)}.story-copy p{color:#57544e}
-.values{border-color:rgba(160,124,62,.35)}.values article{border-color:rgba(160,124,62,.3)}.values b{color:#17191d}.values span{color:#625e56}
-.contact{background:radial-gradient(ellipse at 50% 0%,#292b30,#111318 48%,#08090b);border-top:1px solid rgba(212,173,98,.45)}.contact p{color:#d0cbc0}.contact-actions .secondary{border-color:#9e8559}.contact-actions .secondary:hover{color:#f1d69b;border-color:#e0bd78}
-footer{background:#050608;border-top:1px solid rgba(212,173,98,.45)}footer strong{color:#e3c17e}footer .muted{color:#b0aaa0}.float-wa{background:#101a16;border-color:#d4ad62;box-shadow:0 10px 30px #0006}
-a:focus-visible,button:focus-visible{outline:2px solid #bd9147;outline-offset:4px}
-@media(max-width:800px){.hero-copy:before{left:7vw}.links.open{background:#faf7f0}}
+:root{--gold:#d8bd80;--cream:#f7f3ea;--muted:#bdb8ad;--line:rgba(216,189,128,.22)}
+body{font-family:Inter,Arial,sans-serif;letter-spacing:.01em;background:radial-gradient(ellipse at 50% -20%,#29251d 0,#101010 54%);color:var(--cream)}
+header{padding:18px 7%;border-bottom:1px solid var(--line);backdrop-filter:blur(14px);background:rgba(16,16,16,.94)}
+.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:7px}
+nav{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
+nav a{margin:0;font-size:11px;letter-spacing:1.7px;transition:color .2s}
+.hero{min-height:82vh;padding:110px 7%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(214,184,117,.10),transparent 56%)}
+.tagline{font-size:11px;letter-spacing:5px}
+.hero h1{font-family:Georgia,serif;font-weight:400;letter-spacing:clamp(6px,2vw,17px);line-height:1.05;text-shadow:0 10px 45px #000}
+.hero p{font-size:17px;line-height:1.9}
+.cta{border:1px solid var(--gold);padding:15px 30px;font-size:11px;letter-spacing:3px;transition:all .25s}
+.cta:hover{box-shadow:0 8px 30px #d6b87525;transform:translateY(-2px)}
+section{border-top:1px solid var(--line)}
+.section-title{font-family:Georgia,serif;font-weight:400;letter-spacing:4px}
+.vision{background:linear-gradient(180deg,#171717,#121212)}
+.vision-card{border:1px solid var(--line);background:linear-gradient(145deg,#1c1a16,#141414);transition:transform .25s,border-color .25s}
+.vision-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.store{background:linear-gradient(145deg,#191711,#111)}
+.contact a{transition:opacity .2s}
+footer{border-color:var(--line);letter-spacing:1px}
+@media(max-width:760px){header{justify-content:center;text-align:center;padding:16px 5%}.logo{width:100%}nav{width:100%;justify-content:center;flex-wrap:wrap;gap:10px 18px}nav a{margin:0;font-size:10px}.hero{min-height:72vh;padding:80px 6%}.hero h1{font-size:clamp(44px,13vw,72px)}.hero p{font-size:15px}.tagline{letter-spacing:3px}}
 
+/* AUREVA monochrome identity */
+:root{--gold:#f5f5f5;--cream:#ffffff;--muted:#b8b8b8;--line:rgba(255,255,255,.16)}
+body{background:#080808!important;color:#fff!important}
+header{background:rgba(8,8,8,.97)!important;border-bottom:1px solid #303030!important}
+.logo,.section-title,.vision-card h3,.store .boutique-note,.contact a,footer span,.eyebrow,.price,.info h3,.footnote a,.contact-strip a{color:#fff!important}
+nav a{color:#e8e8e8!important}
+nav a:hover{color:#fff!important}
+.hero{background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.075),transparent 58%)!important}
+.tagline,.store .boutique-note{color:#c8c8c8!important}
+.cta{border-color:#fff!important;color:#fff!important}
+.cta:hover{background:#fff!important;color:#080808!important}
+section{border-top-color:#292929!important}
+.vision,.store{background:linear-gradient(180deg,#151515,#0b0b0b)!important}
+.vision-card,.card,.other-item{background:linear-gradient(145deg,#191919,#101010)!important;border-color:#383838!important}
+.vision-card:hover,.other-item:hover,.card:hover{border-color:#aaa!important}
+.status,.other-note,.contact-strip{background:#141414!important;border-color:#444!important}
+.status strong{color:#fff!important}
+.product{background:#111!important;border-color:#3b3b3b!important}
+.product-info{background:#111!important}
+.product-art{background:#e9e9e9!important}
+.jogger-art{background:linear-gradient(145deg,#303030,#111)!important}
+.coming,.contact-link{border-color:#fff!important;color:#fff!important}
+.coming[style],.coming:hover{background:#fff!important;color:#080808!important}
+.contact-link:hover{background:#fff!important;color:#080808!important}
+.contact-strip a{color:#fff!important}
+.art-label{background:#080808!important;color:#fff!important}
+.other-products{border-top-color:#383838!important}
+.other-item h3{color:#fff!important}
+footer{border-top-color:#303030!important;color:#999!important}
+
+.brand-lockup{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;color:#fff}
+.brand-emblem{width:45px;height:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;color:#fff;border:1px solid #777;border-radius:50% 50% 4px 4px}
+.brand-crown{font-size:17px;line-height:15px;color:#fff;transform:scaleX(1.2)}
+.brand-a{font-family:Georgia,serif;font-size:25px;line-height:25px;font-weight:700}
+.brand-name{font-family:Georgia,serif;font-size:21px;letter-spacing:4px;line-height:1.05;color:#fff}
+.brand-name span{display:block;text-align:center;font:9px Arial,sans-serif;letter-spacing:4px;margin-top:5px;color:#bdbdbd}
+header .logo{display:none!important}
+.hero-brand-mark{display:flex;justify-content:center;margin:0 auto 24px}
+.hero-brand-mark .brand-emblem{width:72px;height:78px}
+.hero-brand-mark .brand-crown{font-size:25px;line-height:23px}
+.hero-brand-mark .brand-a{font-size:40px;line-height:40px}
+@media(max-width:760px){header{gap:12px}.brand-lockup{margin:0 auto}.brand-emblem{width:39px;height:43px}.brand-name{font-size:18px;letter-spacing:3px}nav{order:3;width:100%}}
+
+.brand-real-logo{display:block;width:64px;height:64px;object-fit:contain;flex:0 0 64px}
+.brand-lockup{gap:12px}
+@media(max-width:720px){.brand-real-logo{width:54px;height:54px;flex-basis:54px}}
+
+/* AUREVA premium visual refinement — presentation only */
+:root{--aureva-gold:#d6b875;--aureva-cream:#f5f0e6;--aureva-line:rgba(214,184,117,.24)}
+html{scroll-padding-top:105px}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:.015em}
+header{min-height:88px;padding:14px clamp(18px,5vw,76px);gap:22px;box-shadow:0 8px 30px rgba(0,0,0,.22)}
+.brand-real-logo{filter:drop-shadow(0 3px 10px rgba(214,184,117,.12))}
+.brand-name{letter-spacing:3.5px}
+nav{gap:clamp(10px,1.7vw,25px)}
+nav a{font-size:10px;letter-spacing:1.5px;transition:color .2s,opacity .2s}
+nav a:hover{color:var(--aureva-gold)!important}
+.hero{min-height:78vh;padding:clamp(76px,10vw,140px) 7%;background:radial-gradient(ellipse at 50% 45%,rgba(214,184,117,.11),transparent 60%)!important}
+.hero h1{font-size:clamp(54px,12vw,112px);letter-spacing:clamp(7px,2.2vw,19px)}
+.tagline{color:var(--aureva-gold)!important;font-size:10px;letter-spacing:4px}
+.hero p,.section-text{max-width:660px;line-height:1.95}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 30px;border:1px solid var(--aureva-gold)!important;color:var(--aureva-gold)!important;font-size:10px;letter-spacing:2.5px}
+.cta:hover{background:var(--aureva-gold)!important;color:#080808!important}
+section{padding:clamp(64px,8vw,104px) clamp(22px,8vw,110px);border-top:1px solid var(--aureva-line)!important}
+.section-title{font-size:clamp(23px,3vw,31px);letter-spacing:3px;color:var(--aureva-gold)!important}
+.vision-card{border:1px solid var(--aureva-line)!important;border-radius:3px;padding:32px 24px;box-shadow:0 14px 35px rgba(0,0,0,.18)}
+.vision-card h3,.store .boutique-note{color:var(--aureva-gold)!important}
+.store{background:linear-gradient(145deg,#191711,#0b0b0b)!important}
+.contact a{color:var(--aureva-gold)!important}
+footer{padding:30px 18px;letter-spacing:.8px}
+@media(max-width:760px){
+ header{padding:12px 16px;gap:10px}
+ .brand-real-logo{width:48px;height:48px;flex-basis:48px}
+ .brand-name{font-size:17px;letter-spacing:2.5px}
+ nav{gap:10px 16px}
+ nav a{font-size:9px;letter-spacing:1px}
+ .hero{min-height:70vh;padding:76px 22px}
+ .hero h1{letter-spacing:6px}
+ section{padding:65px 22px}
+ .vision-grid{gap:14px}
+}
+
+.site-nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.5vw,22px);flex-wrap:wrap}.site-nav a{color:#eee;text-decoration:none;font-size:10px;letter-spacing:1.1px;white-space:nowrap;padding:9px 0;border-bottom:1px solid transparent}.site-nav a:hover,.site-nav a[aria-current=page]{color:#d6b875;border-color:#d6b875}@media(max-width:760px){.site-nav{width:100%;gap:5px 14px}.site-nav a{font-size:9px}}
+
+/* Quiet accessibility and keyboard-use improvements; existing visual theme retained */
+.a11y-skip-link{position:fixed;left:14px;top:10px;z-index:9999;transform:translateY(-160%);padding:11px 16px;background:#d6b875;color:#080808;border:2px solid #080808;border-radius:4px;font-weight:700;text-decoration:none}
+.a11y-skip-link:focus{transform:translateY(0);outline:3px solid #fff;outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #d6b875!important;outline-offset:3px!important}
+main{scroll-margin-top:105px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* AUREVA presentation polish — no content, product, price, palette or checkout changes */
+:root{--aureva-polish-shadow:0 14px 38px rgba(0,0,0,.18)}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header{box-shadow:0 8px 26px rgba(0,0,0,.16);backdrop-filter:blur(12px)}
+.brand-lockup,.site-nav a,nav a,.contact-link,.cta,.action,.coming,.contact-strip a{transition:color .2s ease,background-color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.brand-lockup:hover{opacity:.9}
+.site-nav a:hover,nav a:hover{ text-decoration:none }
+main{isolation:isolate}
+.tile,.vision-card,.product,.other-item,.card{box-shadow:var(--aureva-polish-shadow);transition:box-shadow .22s ease,transform .22s ease,border-color .22s ease}
+.tile:hover,.vision-card:hover,.product:hover,.other-item:hover,.card:hover{box-shadow:0 18px 44px rgba(0,0,0,.28)}
+button,.cta,.action,.coming,.contact-link{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.58}
+img{max-width:100%}
+footer{line-height:1.9}
+@media(hover:hover){.cta:hover,.action:hover,.coming:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
-<body>
-<div class="announcement">AUREVA FASHION IS LIVE · EXPLORE THE COLLECTIONS</div>
-<header class="nav"><a class="brand-lockup" href="index.html" aria-label="AUREVA FASHION home"><svg class="brand-mark" viewBox="0 0 80 88" role="img" aria-label="AUREVA crowned A/V monogram"><path d="M40 4l5 10 11-3-3 11 10 5-10 5 3 11-11-3-5 10-5-10-11 3 3-11-10-5 10-5-3-11 11 3z" fill="currentColor"/><path d="M9 77L34 30h8l29 47H58L40 46 21 77z" fill="currentColor"/><path d="M27 60h26" stroke="#111216" stroke-width="2.5"/><path d="M40 60v7c0 5 8 5 8 0 0-2-1-3-3-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="brand-type">AUREVA<small>FASHION</small></span></a><nav class="links" id="navlinks"><a href="index.html">Home</a><a href="shop.html">Collections</a><a href="#story">Our vision</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="shop.html">Explore the edit ↗</a><button class="menu" id="menubtn" aria-label="Open navigation" aria-expanded="false">☰</button></header>
-<main>
-<section class="hero"><div class="hero-copy"><span class="eyebrow">AUREVA FASHION · ILORIN</span><h1>Wear your<br>own story.</h1><p>Modern menswear. Original design direction. Everyday pieces with a distinct point of view — created for men who make their own statement.</p><div class="actions"><a class="btn" href="shop.html">Explore collections</a><a class="btn outline" href="#story">Discover AUREVA</a></div></div><div class="hero-visual"><div class="frame"><svg class="hero-emblem" viewBox="0 0 180 190" role="img" aria-label="AUREVA crowned A/V signature emblem"><path d="M90 5l8 17 19-5-5 19 17 8-17 8 5 19-19-5-8 17-8-17-19 5 5-19-17-8 17-8-5-19 19 5z" fill="currentColor"/><path d="M20 176L76 64h15l69 112h-27L89 94 48 176z" fill="currentColor"/><path d="M62 137h59" stroke="#111216" stroke-width="5"/><path d="M90 137v13c0 9 15 9 15 0 0-4-2-6-6-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div><span class="vertical-note">Quiet confidence · Distinct by design</span><div class="hero-caption">The next chapter of everyday style</div></div></section>
-<div class="ticker">AUREVA ORIGINALS &nbsp; · &nbsp; MODERN ESSENTIALS &nbsp; · &nbsp; YOUR OWN SIGNATURE</div>
-<section class="section"><div class="section-head"><div><span class="kicker">The AUREVA edit</span><h2>Build your<br>signature look.</h2></div><p>Explore the AUREVA edit: modern menswear and accessories, selected with a focus on fit, detail and everyday style.</p></div><div class="categories"><a class="category" data-mark="01" href="shop.html#tops"><span>Tops<small>Round-necks · Shirts · Hoodies</small></span></a><a class="category" data-mark="02" href="shop.html#bottoms"><span>Bottoms & sets<small>Joggers · Shorts · Co-ords</small></span></a><a class="category" data-mark="03" href="shop.html#footwear"><span>Footwear<small>Sneakers · Slides</small></span></a><a class="category" data-mark="04" href="shop.html#accessories"><span>Accessories<small>Caps · Belts · More</small></span></a></div></section>
-<section class="section story" id="story"><div class="story-art"><svg class="story-emblem" viewBox="0 0 180 190" role="img" aria-label="AUREVA crowned A/V signature emblem"><path d="M90 5l8 17 19-5-5 19 17 8-17 8 5 19-19-5-8 17-8-17-19 5 5-19-17-8 17-8-5-19 19 5z" fill="currentColor"/><path d="M20 176L76 64h15l69 112h-27L89 94 48 176z" fill="currentColor"/><path d="M62 137h59" stroke="#111216" stroke-width="5"/><path d="M90 137v13c0 9 15 9 15 0 0-4-2-6-6-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div><div class="story-copy"><span class="kicker">More than what you wear</span><h2>Style is personal.<br>Make it yours.</h2><p>AUREVA is an independent men's fashion label being built around individuality, confidence and thoughtful design. Our ambition is to create original pieces that feel considered, look effortless and let the person wearing them lead.</p><p>Explore our collections and contact us directly for product enquiries and availability. AUREVA is growing from Ilorin, Kwara State, Nigeria.</p><a class="btn" href="shop.html">View collection direction</a></div></section>
-<section class="section"><div class="section-head"><div><span class="kicker">The AUREVA standard</span><h2>Made with<br>intention.</h2></div></div><div class="values"><article><b>Original direction</b><span>Our own design ideas, shaped into a recognisable point of view.</span></article><article><b>Everyday versatility</b><span>Modern essentials designed to move easily through your day.</span></article><article><b>Details matter</b><span>A considered approach to fit, finish and the little things.</span></article></div></section>
-<section class="contact" id="contact"><span class="kicker">AUREVA FASHION · NOW LIVE</span><h2>Find your<br>signature style.</h2><p>Explore our collections and connect with us for product enquiries, availability and collaborations.</p><div class="contact-actions"><a class="btn" href="mailto:zaraefashion4@gmail.com">Email AUREVA</a><a class="secondary" href="https://wa.me/2347081243959" target="_blank" rel="noopener">WhatsApp us</a><a class="secondary" href="https://www.tiktok.com/@aurevafashion" target="_blank" rel="noopener">Follow on TikTok</a></div></section>
+<body><a class="a11y-skip-link" href="#main-content">Skip to main content</a>
+<header>
+  <a class="brand-lockup" href="index.html" aria-label="AUREVA FASHION home">
+    <img class="brand-real-logo" src="aureva-logo.jpg" alt="AUREVA FASHION crowned gold logo" />
+    <span class="brand-name">AUREVA<span>FASHION</span></span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+<a href="index.html">HOME</a><a href="shirts.html">SHIRTS</a><a href="joggers.html">JOGGERS</a><a href="collections.html">COLLECTIONS</a><a href="other-products.html">OTHER PRODUCTS</a><a href="women.html">WOMEN</a><a href="contact.html">CONTACT</a>
+</nav>
+</header>
+<main id="main-content">
+<div class="hero">
+  <div class="tagline">THE ART OF MODERN MENSWEAR</div>
+  <h1>AUREVA</h1>
+  <p>Redefining modern men's fashion through timeless style, refined details and distinctive design.</p>
+  <a href="shop.html" class="cta">EXPLORE THE COLLECTION</a>
+</div>
+<section id="about">
+  <h2 class="section-title">OUR STORY</h2>
+  <p class="section-text">AUREVA FASHION is a contemporary men's fashion label built around individuality, confidence and timeless elegance. We believe that true style is more than what you wear. It is a statement of who you are.</p>
+</section>
+<section class="vision" id="vision">
+  <h2 class="section-title">OUR VISION</h2>
+  <p class="section-text">To build a distinctive fashion house that combines exceptional design, quality craftsmanship and modern sophistication.</p>
+  <div class="vision-grid">
+    <div class="vision-card"><h3>QUALITY</h3><p>Carefully considered materials and attention to every detail.</p></div>
+    <div class="vision-card"><h3>IDENTITY</h3><p>Original designs that express confidence and individuality.</p></div>
+    <div class="vision-card"><h3>ELEGANCE</h3><p>Modern menswear inspired by timeless sophistication.</p></div>
+  </div>
+</section>
+<section class="store" id="store">
+  <h2>THE AUREVA ONLINE STORE</h2>
+  <p>Explore our men's clothing and men's fashion accessories. AUREVA FASHION is now available. Contact us to enquire about products and orders.</p>
+  <a href="shop.html" class="cta">SHOP AUREVA</a>
+  <p class="boutique-note">AUREVA FASHION · ILORIN, KWARA STATE, NIGERIA</p>
+</section>
+<section class="contact" id="contact">
+  <h2 class="section-title">CONNECT WITH AUREVA</h2>
+  <p class="section-text">For enquiries and brand collaborations, contact us:</p>
+  <p style="margin-top:20px"><a href="mailto:zaraefashion4@gmail.com">zaraefashion4@gmail.com</a></p>
+  <p style="margin-top:12px"><a href="https://www.tiktok.com/@aurevafashion">@aurevafashion</a></p>
+</section>
 </main>
-<footer><div><strong style="letter-spacing:.25em">AUREVA FASHION</strong><span class="muted">Modern menswear · Ilorin, Kwara State, Nigeria</span></div><div><a href="mailto:zaraefashion4@gmail.com">zaraefashion4@gmail.com</a><span class="muted"><a href="https://wa.me/2347081243959" target="_blank" rel="noopener">+234 708 124 3959 · WhatsApp</a></span></div><div><a href="https://www.tiktok.com/@aurevafashion" target="_blank" rel="noopener">@aurevafashion · TikTok</a><span class="muted">Explore collections · Contact us for enquiries<br>© 2026 AUREVA FASHION</span></div></footer>
-<a class="float-wa" href="https://wa.me/2347081243959" target="_blank" rel="noopener" aria-label="Chat with AUREVA on WhatsApp">WhatsApp ↗</a>
-<script>const menu=document.getElementById('menubtn'),nav=document.getElementById('navlinks');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));</script>
-
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js").catch(() => {})); }</script>
-</body></html>
-/* AUREVA signature mark */
-.brand-mark{width:48px;height:52px;filter:drop-shadow(0 3px 8px #0002)}.hero-emblem{display:block}.story-emblem{width:180px;height:190px;color:var(--gold)}.story-art{font-size:0}
+<footer>© 2026 <span>AUREVA FASHION</span>. All Rights Reserved.<br>THE ART OF MODERN MENSWEAR.</footer>
+</body>
+</html>
